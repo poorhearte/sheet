@@ -75,26 +75,28 @@
 </div>
 <script>
 // 한 줄에 6마디씩(요청, rule.txt 6은 4마디), 마디 폭은 모두 같게
-// [코드]는 원본 D장조 기준. "1절 | 2절 | 3절 | 4절" 가사는 위아래 네 줄 (네 절의 코드 진행이 같음, rule.txt 7)
+// [코드]는 원본 D장조 기준. 가사는 절마다 한글 밑에 영어: "1절 한글 | 1절 영어 | 2절 한글 | 2절 영어 | ..." 여덟 줄 (요청, rule.txt 7)
+// 영어 가사는 145_기쁘다구주오셨네_영어.png(새찬송가 115장 영어 가사) 기준, 한글과 같은 박 위치
 // " / " 뒤의 가사는 다음 마디로 이어지는 가사라서 마디 오른쪽 끝에 붙임. "-"는 앞 음을 끄는 곳
 // 코드·마디·가사는 145_기쁘다구주오셨네.png(새찬송가 115장, D장조 2/4 오선 악보) 기준
-// 마지막 "아멘"(G·D 두 마디)은 4절 끝에만 부르므로 한 줄로
+// 원본 마지막 "아멘"(G·D 두 마디)은 뺌 (요청). 마지막 마디 "라" 뒤의 "-"도 뺌 (요청)
 const TIME = "2/4";
 // 2/4박자라 마디가 짧아서 한 줄에 6마디씩 (요청)
 const PER_ROW = 6;
 // 2/4박자: "^"로 한 마디를 1박·2박 두 칸으로 나누고, 칸마다 첫 글자(또는 "-")에 형광 V 표시 (요청)
 // 박 위치는 오선 악보의 음표 기준
 const rows0 = [
-  ["[D]기^쁘다 | 구^세주 | 온^세상 | 은^혜와", "[D]구^- 주 | 탄^- 생 | 죄^- 를 | 진^- 리", "[A7]오^셨 | 했^으 | 사^하 | 되^신", "[D]네^- 만 | 니^- 다 | 려^- 주 | 주^- 다"],
-  ["[G]백^- 성 | 찬^- 양 | 예^- 수 | 주^- 관", "[A]맞^- 으 | 하^- 여 | 오^- 셨 | 하^- 시", "[D]라^- / 온 | 라^- / 이 | 네^- / 죄 | 니^- / 만", "[D]교-^회- | 세-^상- | 와-^슬- | 국-^백-"],
-  ["[D]여-^- 다 | 에-^- 만 | 픔-^- 몰 | 성-^- 구", "[D]일-^어- | 물-^들- | 아-^내- | 주-^앞-", "[D]나-^- 다 | 아-^- 다 | 고-^- 다 | 에-^- 다", "[D]찬양^하여- | 화답^하여- | 구원^하시- | 경배^하여-"],
-  ["[D]라^- / 다- | 라^- / 다- | 네^- / 다- | 라^- / 다-", "[A]찬양^하여- | 화답^하여- | 구원^하시- | 경배^하여-", "[A]라^- 다- | 라^- 다- | 네^- 다- | 라^- 다-", "[D]찬-^양 | 화-^답 | 구-^원 | 경-^배"],
-  ["[D]찬-^- 양 | 화-^- 답 | 구-^- 원 | 경-^- 배", "[A7]하^여 | 하^여 | 하^시 | 하^여", "[D]라^- | 라^- | 네^- | 라^-", "[G]아^-"],
-  ["[D]멘^-"],
+  ["[D]기^쁘다 | Joy^to the | 구^세주 | Joy^to the | 온^세상 | No^more let | 은^혜와 | He^rules the", "[D]구^- 주 | world!^- the | 탄^- 생 | earth!^- the | 죄^- 를 | sins^- and | 진^- 리 | world^- with", "[A7]오^셨 | Lord^is | 했^으 | Sav^iour | 사^하 | sor^rows | 되^신 | truth^and", "[D]네^- 만 | come;^- Let | 니^- 다 | reigns;^- Let | 려^- 주 | grow,^- Nor | 주^- 다 | grace,^- And"],
+  ["[G]백^- 성 | earth^- re- | 찬^- 양 | men^- their | 예^- 수 | thorns^- in- | 주^- 관 | makes^- the", "[A]맞^- 으 | ceive^- her | 하^- 여 | songs^- em- | 오^- 셨 | fest^- the | 하^- 시 | na^- tions", "[D]라^- / 온 | King;^- / Let | 라^- / 이 | ploy;^- / While | 네^- / 죄 | ground;^- / He | 니^- / 만 | prove^- / The", "[D]교-^회- | ev-^ery- | 세-^상- | fields-^and- | 와-^슬- | comes-^to- | 국-^백- | glo-^ries-"],
+  ["[D]여-^- 다 | heart-^- pre- | 에-^- 만 | floods,-^- rocks, | 픔-^- 몰 | make-^- His | 성-^- 구 | of-^- His", "[D]일-^어- | pare-^Him- | 물-^들- | hills,-^and- | 아-^내- | bless-^ings- | 주-^앞- | right-^eous-", "[D]나-^- 다 | room,-^- And | 아-^- 다 | plains-^- Re- | 고-^- 다 | flow-^- Far | 에-^- 다 | ness,-^- And", "[D]찬양^하여- | heav-en^and na-ture | 화답^하여- | peat the^sound-ing- | 구원^하시- | as the^curse is- | 경배^하여- | won-ders^of His-"],
+  ["[D]라^- / 다- | sing,^- / And | 라^- / 다- | joy,^- / Re- | 네^- / 다- | found,^- / Far | 라^- / 다- | love,^- / And", "[A]찬양^하여- | heav-en^and na-ture | 화답^하여- | peat the^sound-ing- | 구원^하시- | as the^curse is- | 경배^하여- | won-ders^of His-", "[A]라^- 다- | sing,^- And | 라^- 다- | joy,^- Re- | 네^- 다- | found,^- Far | 라^- 다- | love,^- And", "[D]찬-^양 | heav'n^and | 화-^답 | peat,^re- | 구-^원 | as,^far | 경-^배 | won-^ders,"],
+  ["[D]찬-^- 양 | heav-en^and | 화-^- 답 | peat^the | 구-^- 원 | as^the | 경-^- 배 | won-^ders", "[A7]하^여 | na^ture | 하^여 | sound^ing | 하^시 | curse^is | 하^여 | of^His", "[D]라 | sing. | 라 | joy. | 네 | found. | 라 | love."],
 ];
 const flat = rows0.flat();
 const rows = [];
 for (let i = 0; i < flat.length; i += PER_ROW) rows.push(flat.slice(i, i + PER_ROW));
+// 마지막 줄에 1마디만 남으면 윗줄로 올려 3줄로 (요청). 그 줄은 7칸으로 나눔
+if (rows.length > 1 && rows[rows.length - 1].length === 1) rows[rows.length - 2].push(...rows.pop());
 
 // 원본 D장조를 반음 단위로 옮김 (D→D: 0, D→G: +5, D→A: +7)
 const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
@@ -129,14 +131,16 @@ function renderMeasure(m, text, firstOfSong) {
   const markAccent = s => {
     let done = false;
     return [...s].map(c => {
-      if (!done && /[가-힣-]/.test(c)) { done = true; return c === "-" ? '<em class="beat dash">-</em>' : `<em>${c}</em>`; }
+      if (!done && /[가-힣A-Za-z'-]/.test(c)) { done = true; return c === "-" ? '<em class="beat dash">-</em>' : `<em>${c}</em>`; }
       return c === "-" ? '<small class="dash">-</small>' : esc(c);
     }).join("");
   };
   parts.forEach((part, k) => {
     const [, chord, lyric] = part.match(/^\[([^\]]+)\]\s*(.*)$/);
     let verses = lyric.split("|").map(v => v.trim());
-    if (verses.length > 1 && verses.every(v => v === verses[0])) verses = [verses[0]];
+    // 한글(짝수 줄)끼리, 영어(홀수 줄)끼리 모두 같으면 한글·영어 두 줄로 (rule.txt 7)
+    const ko = verses.filter((v, j) => j % 2 === 0), en = verses.filter((v, j) => j % 2 === 1);
+    if (verses.length > 2 && ko.every(v => v === ko[0]) && en.every(v => v === en[0])) verses = [ko[0], en[0]];
     const vb = verses.map(v => v.split("^"));
     const nBeats = Math.max(...vb.map(b => b.length));
     const chordText = (steps, cls) => {
@@ -166,6 +170,7 @@ const song = document.getElementById("song");
 rows.forEach((measures, r) => {
   const row = document.createElement("div");
   row.className = "row";
+  if (measures.length !== PER_ROW) row.style.gridTemplateColumns = `repeat(${measures.length}, 1fr)`;
   measures.forEach((text, i) => {
     const m = document.createElement("div");
     const isLastOfSong = r === rows.length - 1 && i === measures.length - 1;

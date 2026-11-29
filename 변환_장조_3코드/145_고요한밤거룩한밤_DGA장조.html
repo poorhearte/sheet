@@ -75,19 +75,19 @@
 </div>
 <script>
 // 한 줄에 4마디씩, 마디 폭은 모두 같게 (rule.txt 6)
-// [코드]는 원본 C장조 기준. "1절 | 2절 | 3절 | 4절" 가사는 위아래 네 줄 (네 절의 코드 진행이 같음, rule.txt 7)
-// 네 절의 가사가 같은 마디("고요한 밤", "거룩한 밤", "다")는 한 줄로. "-"는 앞 음을 끄는 곳
+// [코드]는 원본 C장조 기준. 가사는 "한글 1절 | 영어 1절 | 영어 2절" 세 줄 (요청, rule.txt 7)
+// 영어 가사는 요청으로 받은 가사 (1절 Silent night … Sleep in heavenly peace, 2절 … Christ the savior is born)
+// 1·2절 영어가 같은 마디("Silent night", "holy night")는 한글·영어 두 줄로. "-"는 앞 음을 끄는 곳
 // 마디 가운데의 [코드]는 그 위치부터 적용, 가사 길이에 맞춰 칸을 나눔 (11번째 마디 C → G7)
 // 코드·마디·가사는 145_고요한밤거룩한밤.png(새찬송가 109장, C장조 6/8 오선 악보) 기준
-// 마지막 "아멘"(F·C 두 마디)은 4절 끝에만 부르므로 한 줄로
+// 원본 마지막 "아멘"(F·C 두 마디)은 뺌 (요청)
 const TIME = "6/8";
 // 6/8박자: "^"로 한 마디를 1박·4박 두 칸으로 나누고, 칸마다 첫 글자(또는 "-")에 형광 V 표시 (요청)
 // 박 위치는 오선 악보의 음표 기준 (11번째 마디는 4박에서 코드가 바뀌므로 코드 칸이 곧 박 칸)
 const rows = [
-  ["[C]고요한^밤 | 고요한^밤 | 고요한^밤 | 고요한^밤", "[C]거룩한^밤 | 거룩한^밤 | 거룩한^밤 | 거룩한^밤", "[G7]어둠^에 | 영광^이 | 동방^의 | 주예^수", "[C]묻힌^밤 | 둘린^밤 | 박사^들 | 나신^밤"],
-  ["[F]주의^부-모 | 천군^천-사 | 별을^보-고 | 그의^얼-굴", "[C]앉-아^서 | 나-타^나 | 찾-아^와 | 광-채^가", "[F]감사^기-도 | 기뻐^노-래 | 꿇어^경-배 | 세상^빛-이", "[C]드-릴^때 | 불-렀^네 | 드-렸^네 | 되-었^네"],
-  ["[G7]아기^잘도 잔 | 구주^나셨도 | 구주^나셨도 | 구주^나셨도", "[C]다^- | 다^- | 다^- | 다^-", "[C]아-기 | 구-주 | 구-주 | 구-주 [G7]잘도 잔 | 나셨도 | 나셨도 | 나셨도", "[C]다^- | 다^- | 다^- | 다^-"],
-  ["[F]아^-", "[C]멘^-"],
+  ["[C]고요한^밤 | Si-lent^night", "[C]거룩한^밤 | ho-ly^night", "[G7]어둠^에 | All is^calm | Shep-herd^quake", "[C]묻힌^밤 | all is^bright | at the^sight"],
+  ["[F]주의^부-모 | Round yon^vir-gin | Glo-ries^stream from", "[C]앉-아^서 | moth-er and^child | heav-en a^far", "[F]감사^기-도 | Ho-ly^in-fant so | Heav-en-ly^hosts sing Hal-", "[C]드-릴^때 | ten-der and^mild | le-lu-^jah"],
+  ["[G7]아기^잘도 잔 | Sleep in^heav-en-ly | Christ the^sav-ior is", "[C]다^- | peace^- | born^-", "[C]아-기 | Sleep in | Christ the [G7]잘도 잔 | heav-en-ly | sav-ior is", "[C]다^- | peace^- | born^-"],
 ];
 
 // 원본 C장조를 반음 단위로 옮김 (C→D: +2, C→G: +7, C→A: +9)
@@ -123,14 +123,16 @@ function renderMeasure(m, text, firstOfSong) {
   const markAccent = s => {
     let done = false;
     return [...s].map(c => {
-      if (!done && /[가-힣-]/.test(c)) { done = true; return c === "-" ? '<em class="beat dash">-</em>' : `<em>${c}</em>`; }
+      if (!done && /[가-힣A-Za-z'-]/.test(c)) { done = true; return c === "-" ? '<em class="beat dash">-</em>' : `<em>${c}</em>`; }
       return c === "-" ? '<small class="dash">-</small>' : esc(c);
     }).join("");
   };
   parts.forEach((part, k) => {
     const [, chord, lyric] = part.match(/^\[([^\]]+)\]\s*(.*)$/);
     let verses = lyric.split("|").map(v => v.trim());
-    if (verses.length > 1 && verses.every(v => v === verses[0])) verses = [verses[0]];
+    // 한글(짝수 줄)끼리, 영어(홀수 줄)끼리 모두 같으면 한글·영어 두 줄로 (rule.txt 7)
+    const ko = verses.filter((v, j) => j % 2 === 0), en = verses.filter((v, j) => j % 2 === 1);
+    if (verses.length > 2 && ko.every(v => v === ko[0]) && en.every(v => v === en[0])) verses = [ko[0], en[0]];
     const vb = verses.map(v => v.split("^"));
     const nBeats = Math.max(...vb.map(b => b.length));
     const chordText = (steps, cls) => {
