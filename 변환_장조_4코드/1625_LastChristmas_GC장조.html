@@ -14,6 +14,11 @@
   .legend { position: absolute; left: 0; top: 0; font-size: 15px; font-weight: 800; line-height: 1.15; }
   h1 { font-size: 34px; margin: 0; }
   h2 { margin: 0; }
+  /* 제목 오른쪽 정보 2줄: 가수 (년도) / 원곡 조 (rule.txt 9: 18px 굵은 글씨, 제목과 세로 가운데 정렬) */
+  .title { align-items: center; }
+  /* 조 안내와 겹치지 않게 제목을 오른쪽으로 비켜 줌 (rule.txt 9) */
+  .title { padding-left: 180px; }
+  .info { font-size: 18px; font-weight: bold; line-height: 1.3; white-space: nowrap; }
   /* 한 줄 = 같은 폭의 4마디 */
   .row { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 4px; } /* 줄 사이 여백 최소 */
   .row:last-child { margin-bottom: 0; }
@@ -49,7 +54,7 @@
 </head>
 <body>
 <div class="page">
-  <div class="title"><div class="legend"></div><h1>Last Christmas</h1><h2>Wham!</h2></div>
+  <div class="title"><div class="legend"></div><h1>Last Christmas</h1><div class="info"><div>Wham! (1984)</div><div>원곡: D major (D장조) key</div></div></div>
   <div id="song"></div>
 </div>
 <script>
