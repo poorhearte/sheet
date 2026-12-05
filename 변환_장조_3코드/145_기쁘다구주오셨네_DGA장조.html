@@ -141,6 +141,8 @@ function renderMeasure(m, text, firstOfSong) {
     // 한글(짝수 줄)끼리, 영어(홀수 줄)끼리 모두 같으면 한글·영어 두 줄로 (rule.txt 7)
     const ko = verses.filter((v, j) => j % 2 === 0), en = verses.filter((v, j) => j % 2 === 1);
     if (verses.length > 2 && ko.every(v => v === ko[0]) && en.every(v => v === en[0])) verses = [ko[0], en[0]];
+    // 한글 가사는 1절(첫 줄)만 남기고 2~4절 한글은 뺌 (요청): 1절 한글, 1~4절 영어
+    else if (verses.length === 8) verses = [verses[0], verses[1], verses[3], verses[5], verses[7]];
     const vb = verses.map(v => v.split("^"));
     const nBeats = Math.max(...vb.map(b => b.length));
     const chordText = (steps, cls) => {

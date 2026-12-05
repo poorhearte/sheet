@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>퇴사할게여 (G·C 장조, 마디 정렬, 1·2절 같이)</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root { --ly: 22px; --ch: 16px; --g: #C00000; --c: #0057B8; /* G장조 빨강, C장조 파랑 (rule.txt 2) */ --line: #555; }
+  /* 글꼴 (rule.txt 8): 가사 = 나눔스퀘어 네오 (Bold), 코드 글자 = Atkinson Hyperlegible */
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 400 700; src: url("../fonts/NanumSquareNeo-cBd.woff2") format("woff2"); }
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 800 900; src: url("../fonts/NanumSquareNeo-dEb.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400 900; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); }
+  html, body { margin: 0; background: #fff; color: #000; font-family: "NanumSquareNeo", "Malgun Gothic", "맑은 고딕", sans-serif; }
+  .page { box-sizing: border-box; width: 210mm; height: 297mm; margin: 0 auto; padding: 4mm 3mm 3mm; overflow: hidden; }
+  .title { position: relative; display: flex; justify-content: center; align-items: center; gap: 14px; min-height: 50px; margin-bottom: 8px; padding-left: 190px; }
+  /* 첫 마디가 바로 코드(전주)로 시작하므로 조 안내는 제목 왼쪽 위에 (rule.txt 6) */
+  .legend { position: absolute; left: 0; top: 0; font-size: 15px; font-weight: 800; line-height: 1.15; }
+  h1 { font-size: 30px; margin: 0; white-space: nowrap; }
+  .info { font-size: 17px; font-weight: bold; line-height: 1.3; white-space: nowrap; }
+  /* 한 줄 = 같은 폭의 4마디 (rule.txt 6) */
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 4px; }
+  .m { display: flex; min-width: 0; }
+  .part { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .ch { position: relative; border-bottom: 2px solid var(--line); padding: 0 0 3px 6px; }
+  .ch i { font-family: "Atkinson Hyperlegible", Arial, sans-serif; display: block; height: calc(var(--ch) * 1.02); font-size: var(--ch); font-style: normal; font-weight: 800; line-height: 1; white-space: nowrap; }
+  /* 코드 글자를 옆으로 1.25배 늘려 더 크게 보이게 (rule.txt 8) */
+  .ch i .cn { display: inline-block; transform: scaleX(1.25); transform-origin: left; margin-right: 0.17em; }
+  .ch i.g { color: var(--g); }
+  .ch i.c { color: var(--c); }
+  /* 조 밖의 어려운 코드: 노란 형광펜 (rule.txt 5) – 코드 글자에만 */
+  .ch i .cn.hl { background: #FFEB3B; padding: 0 0.12em; border-radius: 0.12em; margin-right: 0.45em; }
+  /* 코드 번호(도수): 맨 위 G장조 줄에만, 회색 동그라미 안에 흰 숫자 (rule.txt 4) */
+  .ch i .deg { display: inline-block; margin-left: 0.25em; width: 1.3em; height: 1.3em; line-height: 1.3em; border-radius: 50%; background: #777; color: #fff; font-size: 0.95em; text-align: center; vertical-align: -0.05em; }
+  /* 원본에서 흐리게 적힌 코드(지나가는 코드)와 가사는 흐리게 */
+  .ch i .cn.dim { opacity: 0.4; }
+  .ly .dim { color: #999; }
+  /* 반복 표시(원본 그대로): 마디 왼쪽 위 */
+  .mk { position: absolute; left: 6px; top: 0; font-weight: 800; color: #222; font-size: calc(var(--ch) * 0.8); line-height: 1; white-space: nowrap; }
+  .has-mk .ch { padding-left: calc(var(--ch) * 1.4 + 6px); }
+  /* 반복 표시(원본 그대로): 마디 오른쪽 위 */
+  .mkr { position: absolute; right: 16px; top: 0; font-weight: 800; color: #222; font-size: calc(var(--ch) * 0.8); line-height: 1; white-space: nowrap; }
+  /* 마디선: 가로줄을 가로지르는 짧은 세로선, 곡 끝은 겹세로줄 */
+  .m > .part:first-child .ch::before, .m.last > .part:last-child .ch::after { content: ""; position: absolute; bottom: -8px; height: 26px; width: 2px; background: var(--line); }
+  .m > .part:first-child .ch::before { left: 0; }
+  .m.last > .part:last-child .ch::after { right: 0; }
+  .m.end > .part:last-child .ch::after { width: 4px; box-shadow: -6px 0 0 -1px var(--line); }
+  /* 가사: 1절·2절을 위아래로 (rule.txt 7) */
+  .lys { padding: 2px 1px 0 3px; }
+  .ly { display: flex; gap: 4px; font-size: var(--ly); font-weight: bold; line-height: 1.2; white-space: nowrap; letter-spacing: -0.03em; }
+  .ly { word-spacing: 0.1em; }
+  /* 다음 마디로 이어지는 가사는 마디 오른쪽 끝에, 마디선 앞에서 살짝 띄움 (rule.txt 6) */
+  .ly .next { margin-left: auto; margin-right: 0.5em; }
+  /* 가사를 폭은 그대로 두고 세로로만 늘림 (--sy 배) */
+  .ly { height: calc(var(--ly) * 1.2 * var(--sy, 1)); }
+  .ly span { display: inline-block; transform: scaleY(var(--sy, 1)); transform-origin: top; }
+  /* 칸마다 남는 폭만큼 글자를 키움 (--k 배, 가사가 작을 때만, rule.txt 8). 줄 높이는 그대로, 세로 늘림을 그만큼 줄임 */
+  .part .ly { font-size: calc(var(--ly) * var(--k, 1)); }
+  .part .ly span { transform: scaleY(calc(var(--sy, 1) / var(--k, 1))); }
+  /* 박자표는 줄 왼쪽 위(가로줄 위)에 */
+  .time { position: absolute; left: 6px; bottom: 6px; font-size: calc(var(--ch) * 0.85); font-weight: bold; line-height: 1.25; text-align: center; }
+  .has-time .ch { padding-left: calc(var(--ch) * 0.85 + 12px); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="title"><div class="legend"></div><h1>퇴사할게여</h1><div class="info"><div>소연 (2026) · Narr. 기안84</div><div>원곡: A major (A장조) key</div></div></div>
+  <div id="song"></div>
+</div>
+<script>
+// 한 줄에 4마디씩, 마디 폭은 모두 같게 (rule.txt 6)
+// [코드]는 원본 G장조 기준. 코드·마디·가사는 퇴사할께여.png(G장조 코드 악보, 1쪽) 기준
+// 1절과 2절은 코드 진행이 같으므로 코드는 한 번만 쓰고 "1절 | 2절" 가사를 위아래로 (rule.txt 7)
+// 원본의 계이름(도시도도#레, 도시도도#미)은 쓰지 않음
+// 원본에서 흐리게 적힌 지나가는 코드(Bm, C#)는 칸이 좁아 뺌. 흐린 가사 «…»는 흐리게
+// 원본 맨 위의 코드(G B7 Em C G B7 C D)는 전주로 보고 한 마디에 둘씩 씀 (4마디)
+// 마디 중간에서 코드가 바뀌는 곳은 " ; "로 나눔. " / " 뒤는 다음 마디로 이어지는 가사. {…}는 반복 표시(앞: 왼쪽 위, 뒤: 오른쪽 위)
+const TIME = "4/4";
+const measures = [
+  // 전주
+  "[G] ; [B7]", "[Em] ; [C]", "[G] ; [B7]", "[C] ; [D]/ 퇴사할",
+  // 1절 | 2절
+  "{‖:}[G]게여 | 까요", "[G]아쉬울거도 없거 | 요즘 시간 좀 많거", "[Em]든요 | 든요", "[Em]/ 원래 이 | / 이제 전",
+  "[C]렇게 열심히 살 | 처럼 절대로 약속", "[C]생각 없었거든요 | 취소할 일은 없죠", "[D] | (너 너 이거 또 거짓말", "[D]/ 오래 했 | 하네 음) / 여행 갈",
+  "[G]어요 | 까요", "[B7]수백 번을 참았거 | 버킷리스트가 있거", "[Em]든요 | 든요", "[D] ; [G]/ 쿨하게 | / 전 세계",
+  "[C]짐을 싸고 뒤돌아 | 일주하기 소설책", "[Bm7]보지 않고 | 작가 되기 ; [Em]모두 안 | 맘 편히", "[Am]녕히 | 노래 ; [C]계세 | 부르", "[D]요 / 그래 | 기 / 그래",
+  // 후렴
+  "[G]이팔청춘 후회하면", "[Bm7]어때요 / 당장 저", "[Em]문 밖으로 떠나", "[Bm7]요 / 날씨 좋군",
+  "[C]요", "[Bm7] ; [Em]바람 좋군", "[Am]요 ; [C]", "[D]/ 결국",
+  "[C]우린 모두 할머니가", "[C]될 거고 / 뒤돌아", "[G]보면 오늘 ; [D]하 ; [Em]루는", "[Em]It was a romantic",
+  "[Am]«day» ; [D]", "[D]/ «Romantic»", "[G]«(La la~)» ; [Bm7]", "[C] ; [D]",
+  "[G]day ; [Bm7]", "[C] ; [D]/ 밥먹을{:‖}", "[C]«내 이런 철»", "[D]«없는 말 이»",
+  "[Bm7]/ 조금 당", "[Em]황스러워", "[Am]도 / 오늘은", "[D]날 잡지는 말-",
+  "[G]- 아요", "[G]/ 언젠", "[C]가 / 후회", "[B7]하는 날이 / 와-",
+];
+const rows = [];
+for (let i = 0; i < measures.length; i += 4) rows.push(measures.slice(i, i + 4));
+
+// 원본 G장조를 반음 단위로 옮김 (G→G: 0, G→C: +5). 흐린 코드 표시 "~"는 빼고 옮김
+const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const FLAT = { Db: "C#", Eb: "D#", Gb: "F#", Ab: "G#", Bb: "A#" };
+function transpose(chord, steps) {
+  const m = chord.replace("~", "").match(/^([A-G][#b]?)(.*)$/);
+  const root = FLAT[m[1]] || m[1];
+  return NOTES[(NOTES.indexOf(root) + steps + 12) % 12] + m[2];
+}
+// 코드 줄 순서: 위 G장조, 아래 C장조 (rule.txt 2). 조 안내는 이 곡에 쓰는 코드
+const KEYS = [["g", 0, "G장조: G Am Bm C D Em"], ["c", 5, "C장조: C Dm Em F G Am"]];
+// 코드 번호는 맨 위 G장조 줄에만: G=1, Am=2, Bm7·B7=3, C=4, D=5, Em=6 (C장조 줄로 세어도 같음). 흐린 지나가는 코드는 번호 없음
+const DEGREE_KEY = "g", DEGREE_ROOT = "G";
+const DEGREES = { 0: "1", 1: "2", 2: "2", 3: "3", 4: "3", 5: "4", 6: "5", 7: "5", 8: "6", 9: "6", 10: "7", 11: "7" };
+function degree(chord) {
+  const r = chord.match(/^[A-G][#b]?/)[0];
+  return DEGREES[(NOTES.indexOf(FLAT[r] || r) - NOTES.indexOf(DEGREE_ROOT) + 12) % 12] || "";
+}
+// 조 밖의 어려운 코드 (rule.txt 5): B7(3번 장3화음+7). 흐린 C#은 흐리게만 표시
+const HARD = new Set(["B7"]);
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+
+document.querySelector(".legend").innerHTML = KEYS.map(([cls, , name]) => `<div style="color:var(--${cls})">${name}</div>`).join("");
+
+const song = document.getElementById("song");
+rows.forEach((measures, r) => {
+  const row = document.createElement("div");
+  row.className = "row";
+  measures.forEach((raw, i) => {
+    let text = raw, left = "", right = "";
+    text = text.replace(/^\{([^}]*)\}/, (_, s) => { left = s; return ""; });
+    text = text.replace(/\{([^}]*)\}$/, (_, s) => { right = s; return ""; });
+    const m = document.createElement("div");
+    const isLastOfSong = r === rows.length - 1 && i === measures.length - 1;
+    m.className = "m" + (i === measures.length - 1 ? " last" : "") + (isLastOfSong ? " end" : "");
+    const partTexts = text.split(/\s*;\s*/);
+    partTexts.forEach((partText, pi) => {
+      const [, chord, lyric] = partText.match(/^\[([^\]]+)\]\s*(.*)$/);
+      const p = document.createElement("div");
+      const first = r === 0 && i === 0 && pi === 0;
+      p.className = "part" + (first ? " has-time" : "") + (pi === 0 && left ? " has-mk" : "");
+      const mk = pi === 0 && left ? `<span class="mk">${esc(left)}</span>` : "";
+      const time = first ? `<span class="time">${TIME.replace("/", "<br>")}</span>` : "";
+      const mkr = pi === partTexts.length - 1 && right ? `<span class="mkr">${esc(right)}</span>` : "";
+      const chordText = (steps, cls) => {
+        const c = transpose(chord, steps);
+        const dim = chord.startsWith("~");
+        return `<span class="cn${HARD.has(chord) ? " hl" : ""}${dim ? " dim" : ""}">${c}</span>` + (cls === DEGREE_KEY && !dim ? `<span class="deg">${degree(c)}</span>` : "");
+      };
+      let verses = lyric.split("|").map(v => v.trim());
+      // 두 절의 가사가 같으면 한 줄로 (rule.txt 7)
+      if (verses.length > 1 && verses.every(v => v === verses[0])) verses = [verses[0]];
+      const lines = verses.map(v => {
+        const [here, next] = v.split(/\s*\/\s*/);
+        const fmt = t => esc(t).replace(/«([^»]*)»/g, '<i class="dim" style="font-style:normal">$1</i>');
+        return `<div class="ly"><span>${fmt(here || " ")}</span>${next ? `<span class="next">${fmt(next)}</span>` : ""}</div>`;
+      }).join("");
+      // 칸 폭 비율: 가사 글자 수와 코드(+번호 동그라미) 길이 중 큰 쪽 – 코드끼리 겹치지 않게
+      const chordLen = chord.replace("~", "").length * 1.6 + 2.8;
+      p.dataset.len = Math.max(...verses.map(v => [...v].length * 0.55), chordLen);
+      p.innerHTML = `<div class="ch">${time}${mk}${mkr}${KEYS.map(([cls, steps]) => `<i class="${cls}">${chordText(steps, cls)}</i>`).join("")}</div>`
+        + `<div class="lys">${lines}</div>`;
+      m.appendChild(p);
+    });
+    const parts = [...m.children];
+    if (parts.length > 1) parts.forEach(p => p.style.flex = `${p.dataset.len} 1 0`);
+    m.classList.toggle("split", parts.length > 1);
+    row.appendChild(m);
+  });
+  song.appendChild(row);
+});
+
+// 글꼴을 다 불러온 뒤에 크기를 계산 (rule.txt 8)
+Promise.all([document.fonts.load('bold 20px NanumSquareNeo'), document.fonts.load('800 20px NanumSquareNeo'), document.fonts.load('800 20px "Atkinson Hyperlegible"')]).then(() => {
+const page = document.querySelector(".page");
+const root = document.documentElement.style;
+const lyEls = [...document.querySelectorAll(".ly")];
+// 코드가 바뀌어 나눈 칸은 실제 가사 폭(과 코드 폭 중 큰 쪽) 비율로 나눔 → 가장 꽉 찬 칸 기준으로 가사가 커짐 (rule.txt 8)
+root.setProperty("--ly", "20px"); root.setProperty("--ch", "20px");
+document.querySelectorAll(".m.split").forEach(m => {
+  [...m.children].forEach(p => {
+    const lyW = Math.max(0, ...[...p.querySelectorAll(".ly")].map(l => [...l.children].reduce((w, c) => w + c.getBoundingClientRect().width, 0) + (l.children.length - 1) * 4 + 12));
+    const chW = Math.max(...[...p.querySelectorAll(".ch i")].map(i => (i.lastElementChild || i).getBoundingClientRect().right - i.getBoundingClientRect().left)) + 12;
+    p.style.flex = `${Math.max(lyW, chW)} 1 0`;
+  });
+});
+const mEls = [...document.querySelectorAll(".m")];
+// 코드는 칸 폭 계산에 넣지 않고(옆 칸으로 이어져도 됨, rule.txt 8), 한 마디 안의 코드끼리 겹치지 않는지만 봄
+function chordsOk(m) {
+  const parts = [...m.children];
+  return parts.every((p, k) => [...p.querySelectorAll(".ch i")].every(i => {
+    const end = (i.lastElementChild || i).getBoundingClientRect().right + 4;
+    const limit = k < parts.length - 1 ? parts[k + 1].getBoundingClientRect().left + 4 : m.getBoundingClientRect().right;
+    return end <= limit;
+  }));
+}
+function fits(ly, ch) {
+  root.setProperty("--ly", ly + "px");
+  root.setProperty("--ch", ch.toFixed(1) + "px");
+  const pageBottom = page.getBoundingClientRect().bottom - parseFloat(getComputedStyle(page).paddingBottom);
+  return mEls.every(m => tight.has(m) || chordsOk(m)) && lyEls.every(l => l.scrollWidth <= l.clientWidth) && song.getBoundingClientRect().bottom <= pageBottom;
+}
+// 코드가 셋 이상 몰린 마디는 가장 작은 크기에서도 겹치면 크기 맞춤에서 빼고, 끝에 그 마디 코드 글자만 줄임 (줄 높이는 그대로)
+root.setProperty("--ly", "9px"); root.setProperty("--ch", "20px");
+const tight = new Set(mEls.filter(m => !chordsOk(m)));
+// 가사가 많아 작아지는 곡이라 코드는 가사보다 크게 (가사가 작아도 20px 이상, rule.txt 8)
+const chFor = ly => Math.max(ly, 20);
+// 1) 가사가 줄바꿈 없이 가장 긴 마디에 들어가는 가장 큰 크기
+let best = 9;
+root.setProperty("--sy", "1");
+for (let ly = 44; ly >= 9; ly -= 0.25) {
+  if (fits(ly, chFor(ly))) { best = ly; break; }
+}
+// 가사끼리 붙어 보이지 않게 폭에 여유를 조금 둠
+best = Math.floor(best * 0.95 * 4) / 4;
+const ch0 = chFor(best);
+// 2) 남는 높이는 먼저 가사 세로 늘림에 (가사가 작은 곡이라 최대 3배, rule.txt 8)
+let sy = 1;
+for (let s = 3; s >= 1; s -= 0.02) {
+  root.setProperty("--sy", s.toFixed(2));
+  if (fits(best, ch0)) { sy = s; break; }
+}
+root.setProperty("--sy", sy.toFixed(2));
+// 3) 그래도 남으면 코드를 키움
+let chBest = ch0;
+for (let ch = Math.max(best * 2, ch0 * 1.6); ch >= ch0; ch -= 0.25) {
+  if (fits(best, ch)) { chBest = ch; break; }
+}
+fits(best, chBest);
+tight.forEach(m => {
+  const is = [...m.querySelectorAll(".ch i")];
+  for (let fs = chBest; fs > 8 && !chordsOk(m); fs -= 0.5) is.forEach(i => i.style.fontSize = fs + "px");
+});
+// 5) 가사가 작아서, 칸마다 남는 폭만큼 그 칸의 가사를 키움 (rule.txt 8)
+//    줄 높이는 그대로 두고 키운 만큼 세로 늘림을 줄임. 키우는 배수는 세로 늘림 배수를 넘지 않게, 칸 폭의 약 10%는 남김
+document.querySelectorAll(".lys").forEach(box => {
+  const lines = [...box.querySelectorAll(".ly")];
+  const k = Math.min(sy, ...lines.map(l => {
+    const used = [...l.children].reduce((w, c) => w + c.getBoundingClientRect().width, 0) + (l.children.length - 1) * 4;
+    return (l.clientWidth * 0.9) / Math.max(used, 1);
+  }));
+  if (k > 1) box.style.setProperty("--k", Math.floor(k * 100) / 100);
+});
+// 4) 그래도 남는 높이는 줄 사이에 나누고, 마지막 줄 아래에는 두지 않음
+const rowEls = [...document.querySelectorAll(".row")];
+const pageBottom = page.getBoundingClientRect().bottom - parseFloat(getComputedStyle(page).paddingBottom);
+const free = pageBottom - song.getBoundingClientRect().bottom - 4;
+const gapRows = rowEls.slice(0, -1);
+if (free > 0 && gapRows.length) gapRows.forEach(r => r.style.marginBottom = `${4 + free / gapRows.length}px`);
+rowEls[rowEls.length - 1].style.marginBottom = "0px";
+document.body.dataset.size = `ly=${best} sy=${sy.toFixed(2)} ch=${chBest}`;
+});
+</script>
+</body>
+</html>
