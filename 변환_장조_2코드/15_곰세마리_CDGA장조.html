@@ -44,6 +44,17 @@
   /* 나눔스퀘어 네오는 띄어쓰기가 좁아 단어 사이를 조금 넓힘 (rule.txt 8) */
   /* 요청: 마디 안 여백을 줄여 글자를 크게 → 단어 사이를 기본보다 조금만 넓힘 (rule.txt 8의 0.1em보다 좁게) */
   .ly { word-spacing: 0.03em; }
+  /* 박자 V 표시 (요청, rule.txt 15): 가사가 적어 4박 모두. 박마다 칸(최소 1.1em)을 두어 V끼리 겹치지 않게
+     (칸을 더 넓히면 가장 긴 마디 "아빠 곰 엄마 곰"에 막혀 가사가 작아짐) */
+  .ly .b { display: inline-block; min-width: 1.1em; padding: 0; box-sizing: border-box; text-align: center; letter-spacing: -0.05em; }
+  .ly .b em { position: relative; font-style: normal; }
+  /* 단어 사이는 조금 띄움 (박 칸만으로는 단어가 붙어 보임) */
+  .ly .b.sp { margin-right: 0.15em; }
+  .ly .b em::before { content: "V"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1;
+    font-family: Arial, sans-serif; font-size: 1.4em; font-weight: 900; color: #FFEB3B; letter-spacing: 0; }
+  /* 글자가 없는 박(끄는 음): 빈 칸에 V만 */
+  .ly .b.slot em::before { content: "V"; }
+  .ly .b.slot em { display: inline-block; width: 1em; height: 1em; vertical-align: top; }
   /* 가사를 폭은 그대로 두고 세로로만 늘림 (--sy 배, 최대 3배) */
   .ly { height: calc(var(--ly) * 1.2 * var(--sy, 1)); }
   .ly span { display: inline-block; transform: scaleY(var(--sy, 1)); transform-origin: top; }
@@ -63,12 +74,13 @@
 // [코드]는 원본 C장조 기준. 코드·마디·가사는 15_곰세마리_c장조.png(원본 C장조 악보) 기준
 // 코드가 바뀌지 않는 마디에도 같은 코드를 다시 적음 (rule.txt 3)
 // 마디 중간에서 코드가 바뀌는 곳은 " ; "로 나눔 (마지막 마디: G "잘한" → C "다", rule.txt 6)
-// 박자 V 표시는 넣지 않음
+// 박자 V 표시: 한 마디에 4박 모두 (요청, rule.txt 15). "*" 하나가 한 박, 그 박의 첫 글자에 V. "*_"는 글자 없는 박(끄는 음)
+// 원본에 오선이 없어 박 위치는 이 동요의 잘 알려진 리듬으로 정함 (곰 세 마리(8분 2개) 가 / 한 집에(8분 2개) 있 어 …)
 const TIME = "4/4";
 const rows = [
-  ["[C]곰 세 마리가", "[C]한 집에 있어", "[C]아빠 곰 엄마 곰", "[C]애기 곰"],
-  ["[C]아빠 곰은", "[G]뚱뚱해", "[C]엄마 곰은", "[G]날씬해"],
-  ["[C]애기 곰은", "[C]너무 귀여워", "[C]으쓱 으쓱", "[G]잘한 ; [C]다"],
+  ["[C]*곰 *세 *마리*가", "[C]*한 *집에 *있*어", "[C]*아빠 *곰 *엄마 *곰", "[C]*애*기 *곰*_"],
+  ["[C]*아*빠 *곰*은", "[G]*뚱*뚱*해*_", "[C]*엄*마 *곰*은", "[G]*날*씬*해*_"],
+  ["[C]*애*기 *곰*은", "[C]*너무 *귀여*워*_", "[C]*으*쓱 *으*쓱", "[G]*잘*한 ; [C]*다*_"],
 ];
 
 // 원본 C장조를 반음 단위로 옮김 (C→D: +2, C→G: +7, C→A: +9)
@@ -113,9 +125,13 @@ rows.forEach((measures, r) => {
         const c = transpose(chord, steps);
         return `<span class="cn">${label(c)}</span>` + (cls === DEGREE_KEY ? `<span class="deg">${degree(c)}</span>` : "");
       };
-      p.dataset.len = [...lyric].length || 1;
+      // 박마다 칸 하나: 첫 글자에 V, "_"는 빈 칸에 V
+      const beats = lyric.split("*").filter((s, k) => k > 0); // 끝에 띄어쓰기가 있는 박은 단어 끝
+      p.dataset.len = beats.length || 1;
+      const beatHtml = beats.map(s => [s.trim(), / $/.test(s) ? " sp" : ""]).map(([b, sp]) => b === "_" ? '<span class="b slot"><em></em></span>'
+        : `<span class="b${sp}"><em>${esc([...b][0])}</em>${esc([...b].slice(1).join(""))}</span>`).join("");
       p.innerHTML = `<div class="ch">${time}${KEYS.map(([cls, steps]) => `<i class="${cls}">${chordText(steps, cls)}</i>`).join("")}</div>`
-        + `<div class="lys"><div class="ly"><span>${esc(lyric || " ")}</span></div></div>`;
+        + `<div class="lys"><div class="ly"><span>${beatHtml || " "}</span></div></div>`;
       m.appendChild(p);
     });
     // 마디를 나눈 칸은 가사 글자 수에 맞춘 폭으로
@@ -126,6 +142,8 @@ rows.forEach((measures, r) => {
   song.appendChild(row);
 });
 
+// 마지막 줄(애기 곰은…) 가사·V가 페이지 바닥에 붙어 보이지 않게 아래에 조금 남김 (요청)
+const BOTTOM_GAP = 30;
 // 글꼴을 다 불러온 뒤에 크기를 계산 (rule.txt 8)
 Promise.all([document.fonts.load('bold 20px NanumSquareNeo'), document.fonts.load('800 20px NanumSquareNeo'), document.fonts.load('800 20px "Atkinson Hyperlegible"')]).then(() => {
 const page = document.querySelector(".page");
@@ -135,7 +153,7 @@ const chEls = [...document.querySelectorAll(".ch")];
 function fits(ly, ch) {
   root.setProperty("--ly", ly + "px");
   root.setProperty("--ch", ch.toFixed(1) + "px");
-  const pageBottom = page.getBoundingClientRect().bottom - parseFloat(getComputedStyle(page).paddingBottom);
+  const pageBottom = page.getBoundingClientRect().bottom - parseFloat(getComputedStyle(page).paddingBottom) - BOTTOM_GAP;
   return chEls.every(c => c.scrollWidth <= c.clientWidth) && lyEls.every(l => l.scrollWidth <= l.clientWidth) && song.getBoundingClientRect().bottom <= pageBottom;
 }
 // 1) 가사가 줄바꿈 없이 가장 긴 마디에 들어가는 가장 큰 크기
@@ -165,11 +183,11 @@ for (let ch = best * 2; ch >= ch0; ch -= 0.25) {
 fits(best, chBest);
 // 4) 그래도 남는 높이는 줄 사이에만 나누고, 마지막 줄 아래에는 두지 않음
 const rowEls = [...document.querySelectorAll(".row")];
-const pageBottom = page.getBoundingClientRect().bottom - parseFloat(getComputedStyle(page).paddingBottom);
+const pageBottom = page.getBoundingClientRect().bottom - parseFloat(getComputedStyle(page).paddingBottom) - BOTTOM_GAP;
 const free = pageBottom - song.getBoundingClientRect().bottom - 4;
 const gapRows = rowEls.slice(0, -1);
 if (free > 0 && gapRows.length) gapRows.forEach(r => r.style.marginBottom = `${4 + free / gapRows.length}px`);
-rowEls[rowEls.length - 1].style.marginBottom = "0px";
+rowEls[rowEls.length - 1].style.marginBottom = "0px"; // 마지막 줄 아래에는 BOTTOM_GAP만 남김
 });
 </script>
 </body>

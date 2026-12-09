@@ -46,6 +46,25 @@
   .ly { display: flex; gap: 4px; font-size: var(--ly); font-weight: bold; line-height: 1.2; white-space: nowrap; letter-spacing: -0.05em; }
   .ly { word-spacing: 0.1em; }
   .ly .dash { font-size: 0.67em; }
+  /* 한 마디에 4박 V 표시 (요청). 박 첫 글자 뒤에 형광 노랑 V를 겹쳐 그려 칸 폭·글자 크기는 그대로 */
+  .ly em { position: relative; font-style: normal; }
+  .ly em::before { content: "V"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1;
+    font-family: Arial, sans-serif; font-size: 1.25em; font-weight: 900; color: #FFEB3B; letter-spacing: 0; }
+  .ly em.dash::before { font-size: 1.87em; }
+  /* 글자가 없는 박(끄는 음·쉼표)의 V: 폭 0으로 그림 */
+  .ly em.slot { display: inline-block; width: 0; height: 1em; vertical-align: top; }
+  /* 마디 첫 박이 쉼표면 V 하나 들어갈 자리만 둠 */
+  .ly em.slot.lead { width: 0.8em; }
+  /* 가사 사이·끝의 빈 박 V는 남는 공간에 고르게 (박 위치에 가깝게) */
+  .ly span.gap { display: flex; flex: 1 1 0; min-width: 0; justify-content: space-evenly; align-items: flex-start; }
+  /* 가사 사이의 빈 박은 한 박에 V 하나 들어갈 폭만 (뒤 가사가 다음 마디에 붙지 않게) */
+  .ly span.gap.mid { flex: 0 0 auto; width: calc(var(--n) * 1.6em); }
+  /* 후렴(한 박에 한 글자): 박마다 같은 폭(1.6em) 칸에 글자와 V를 가운데로 두어 V끼리 겹치지 않게 (요청) */
+  .row.even .ly em { display: inline-block; width: 1.6em; text-align: center; }
+  /* "-"도 다른 글자와 같은 크기로 (작게 쓰면 V가 아래로 내려감) */
+  .row.even .ly em.dash { font-size: 1em; }
+  .row.even .ly em.dash::before { font-size: 1.25em; }
+  .row.even .ly em.slot { width: 1.6em; height: 1em; }
   .ly .next { margin-left: auto; margin-right: 0.5em; text-align: right; }
   /* 가사를 폭은 그대로 두고 세로로만 늘림 (--sy 배, 최대 3배) */
   .ly { height: calc(var(--ly) * 1.2 * var(--sy, 1)); }
@@ -72,17 +91,20 @@
 // 전주(G 1마디 + D7 5마디)는 요청으로 뺌. "세상 사람들이" 마디는 2·3절(후렴 다음 G 마디)을 따라 G로 씀
 // 후렴은 세 절 모두 같아서 한 번만 쓰고, 노래의 맨 끝에서는 후렴을 한 번 더 부름
 const TIME = "4/4";
+const EVEN_FROM = 4; // 후렴(5번째 줄)부터는 박마다 같은 폭 칸
 const rows = [
   // 1·2·3절
-  ["[G]세상 사람들이 | 세상 사람들이 | 세상 사람들이", "[G]모두가 천사라면 | 모두가 천사라면 | 모두가 천사라면", "[G]날개가 달려있겠 | 이곳은 천국이겠 | 얼마나 재미있을", "[D7]지 | 지 | 까"],
-  ["[D7]푸른 하늘위로 | 우리 마음속의 | 우린 나비처럼", "[D7]새처럼 날은다면 | 욕심도 없어지고 | 춤추며 날아가고", "[D7]얼마나 재미있을 | 얼마나 화목해질 | 별나라도 구경하", "[G]까 | 까 | 겠지"], // "얼마나 재미있을 까"의 "까"는 1번 코드(G)로 (요청)
-  ["[G]세상 사람들이 | 세상 사람들이 | 세상 사람들이", "[G]모두가 천사라면 | 모두가 천사라면 | 모두가 천사라면", "[G]비행기도 필요없는 | 눈물은 사라져가 | 얼마나 재미있을", "[D7]데 | 고 | 까"],
-  ["[D7]우리 오빠처럼 | 우린 꿈을꾸듯 | 우린 다정하게", "[D7]뚱뚱한 사람들은 | 언제나 행복하게 | 별나라 이야기를", "[D7]어떻게 날아다닐 | 이러저리 날아갈 | 도란도란 속삭이", "[G]까 | 꺼야 | 겠지"],
-  // 후렴 (세 절 같음)
-  ["[G]천사의", "[G]마- 음", "[G]갖- 고", "[G]싶 어"],
-  ["[G]그렇게", "[G]될- 수", "[G]있-", "[D7]다 면"],
-  ["[D7]천사의", "[D7]노- 래", "[D7]들- 으", "[D7]면 서"],
-  ["[D7]끝없는", "[D7]사 랑", "[D7]간직하", "[G]리"],
+  // 박 V 표시: 한 마디에 4박 모두 (요청). 박 첫 글자 앞에 "*", 글자 없는 박(쉼표·끄는 음)은 "*_"
+  // 박 위치는 15_모두가 천사라면.png(오선 악보) 기준. 절: 쉼(1) 세상(2) 사람(3) 들이(4) / 모(1) 두가(2) 천사(3) 라면(4)
+  ["[G]*_*세상 *사람*들이 | *_*세상 *사람*들이 | *_*세상 *사람*들이", "[G]*모*두가 *천사*라면 | *모*두가 *천사*라면 | *모*두가 *천사*라면", "[G]*날*개가 *달려*있겠 | *이*곳은 *천국*이겠 | *얼*마나 *재미*있을", "[D7]*지*_*_*_ | *지*_*_*_ | *까*_*_*_"],
+  ["[D7]*_*푸른 *하늘*위로 | *_*우리 *마음*속의 | *_*우린 *나비*처럼", "[D7]*새*처럼 *날은*다면 | *욕*심도 *없어*지고 | *춤*추며 *날아*가고", "[D7]*얼*마나 *재미*있을 | *얼*마나 *화목*해질 | *별나*라도 *구경*하겠", "[G]*까*_*_*_ | *까*_*_*_ | *지*_*_*_"], // "얼마나 재미있을 까"의 "까"는 1번 코드(G)로 (요청)
+  ["[G]*_*세상 *사람*들이 | *_*세상 *사람*들이 | *_*세상 *사람*들이", "[G]*모*두가 *천사*라면 | *모*두가 *천사*라면 | *모*두가 *천사*라면", "[G]*비행*기도 *필요*없는 | *눈*물은 *사라*져가 | *얼*마나 *재미*있을", "[D7]*데*_*_*_ | *고*_*_*_ | *까*_*_*_"],
+  ["[D7]*_*우리 *오빠*처럼 | *_*우린 *꿈을*꾸듯 | *_*우린 *다정*하게", "[D7]*뚱*뚱한 *사람*들은 | *언*제나 *행복*하게 | *별*나라 *이야*기를", "[D7]*어*떻게 *날아*다닐 | *이리*저리 *날아*갈꺼 | *도란*도란 *속삭*이겠", "[G]*까*_*_*_ | *야*_*_*_ | *지*_*_*_"], // "꺼"·"겠"까지 3번째 마디 (2·4째 줄) (요청, "비행기도 필요없는"처럼 8분음표 8개)
+  // 후렴 (세 절 같음). 쉼(1) 천 사 의 / 마(1~3박) 음(4) / 싶(1~2박) 어(3~4박)
+  ["[G]*_*천*사*의", "[G]*마*-*_*음", "[G]*갖*-*_*고", "[G]*싶*_*어*_"],
+  ["[G]*_*그*렇*게", "[G]*될*-*_*수", "[G]*있*-*_*_", "[D7]*다*_*면*_"],
+  ["[D7]*_*천*사*의", "[D7]*노*-*_*래", "[D7]*들*-*_*으", "[D7]*면*_*서*_"],
+  ["[D7]*_*끝*없*는", "[D7]*사*_*랑*_", "[D7]*_*간*직*하", "[G]*리*_*_*_"],
 ];
 
 // 원본 G장조를 반음 단위로 옮김 (G→D: +7, G→G: 0, G→A: +2)
@@ -111,7 +133,7 @@ document.querySelector(".legend").innerHTML = KEYS.map(([cls, , name]) => `<div 
 const song = document.getElementById("song");
 rows.forEach((measures, r) => {
   const row = document.createElement("div");
-  row.className = "row";
+  row.className = "row" + (r >= EVEN_FROM ? " even" : "");
   measures.forEach((text, i) => {
     const m = document.createElement("div");
     const isLastOfSong = r === rows.length - 1 && i === measures.length - 1;
@@ -131,8 +153,16 @@ rows.forEach((measures, r) => {
     const lines = verses.map(v => {
       const [here, next] = v.split(/\s*\/\s*/);
       // 끄는 박 "-"는 가사의 약 2/3 크기로 (rule.txt 8)
-      const dash = s => esc(s).replace(/-/g, '<small class="dash">-</small>');
-      return `<div class="ly"><span>${dash(here || " ")}</span>${next ? `<span class="next">${dash(next)}</span>` : ""}</div>`;
+      // "*" 뒤 글자(또는 "-")는 박 V 표시, "*_"는 글자 없는 박(쉼표·끄는 음)의 V
+      const dash = s => esc(s).replace(/\*(-|.)|-/gu, (m, c) => c === "-" ? '<em class="dash">-</em>' : c ? `<em>${c}</em>` : '<small class="dash">-</small>');
+      const slots = n => '<em class="slot"></em>'.repeat(n);
+      // 맨 앞 "*_"(첫 박 쉼표)는 V 자리만, 가운데·끝의 "*_"는 남는 공간에 고르게
+      const parts = (here || " ").split(/((?:\*_)+)/);
+      const html = parts.map((p, k) => !p ? "" : k % 2 === 0 ? `<span>${dash(p)}</span>`
+        : k === 1 && (here || "").startsWith("*_") ? `<span><em class="slot lead"></em></span>${p.length > 2 ? `<span class="gap">${slots(p.length / 2 - 1)}</span>` : ""}`
+        : k < parts.length - 2 || parts[parts.length - 1] ? `<span class="gap mid" style="--n:${p.length / 2}">${slots(p.length / 2)}</span>`
+        : `<span class="gap">${slots(p.length / 2)}</span>`).join("");
+      return `<div class="ly">${html}${next ? `<span class="next">${dash(next)}</span>` : ""}</div>`;
     }).join("");
     p.innerHTML = `<div class="ch">${time}${KEYS.map(([cls, steps]) => `<i class="${cls}">${chordText(steps, cls)}</i>`).join("")}</div>`
       + `<div class="lys">${lines}</div>`;
@@ -189,7 +219,7 @@ const lysEls = [...document.querySelectorAll(".lys")];
 const ks = lysEls.map(lys => {
   let k = sy;
   for (const l of lys.querySelectorAll(".ly")) {
-    const spans = [...l.children];
+    const spans = [...l.children].filter(e => !e.classList.contains("gap") || e.classList.contains("mid")); // 끝의 빈 박 V 자리는 폭 계산에서 뺌
     const em = parseFloat(getComputedStyle(l).fontSize);
     const w = spans.reduce((s, e) => s + e.getBoundingClientRect().width, 0) + (spans.length > 1 ? 4 + em : 0);
     if (w > 0 && /\S/.test(l.textContent)) k = Math.min(k, (l.clientWidth / w) * 0.9);

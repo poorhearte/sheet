@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>환희의 송가 (D·G·A 장조, 마디 정렬, 영어 가사 1~4절)</title>
+<title>환희의 송가 (D·G·A 장조, 마디 정렬, 한글 가사 + 영어 가사 1~4절)</title>
 <style>
   @page { size: A4; margin: 0; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -71,29 +71,30 @@
 // 한 줄에 4마디씩, 마디 폭은 모두 같게 (rule.txt 6)
 // [코드]는 원본 D장조 기준, 마디 가운데의 [코드]는 그 위치부터 적용 (가사 길이에 맞춰 칸을 나눔)
 // 코드·마디는 145_odeToJoy.png(D장조 4/4 오선 악보, 16마디) 기준
-// 가사는 145_odeToJoy_영어.png(찬송가 「기뻐하며 경배하세」 영어 가사, H. van Dyke 1907) 1~4절 (요청)
-// "1절 | 2절 | 3절 | 4절" 위아래 네 줄 (rule.txt 7). "-"는 앞 음을 끄는 곳 / 낱말이 다음 음으로 이어지는 곳
+// 가사는 맨 위 한글 1줄(찬송가 64장 「기뻐하며 경배하세」 1절, 145_odeToJoy_어노인팅.png와 같음) + 145_odeToJoy_영어.png 영어 가사 1~4절 (요청)
+// 한글도 12마디 끝 "변-"이 13마디로 이어짐 (영어 "Giv-"와 같은 자리)
+// "한글 | 1절 | 2절 | 3절 | 4절" 위아래 다섯 줄 (rule.txt 7). "-"는 앞 음을 끄는 곳 / 낱말이 다음 음으로 이어지는 곳
 // 12마디 끝 "Giv-" 등은 13마디 첫 음까지 이어짐 (당김음), 13마디 첫 "-"가 그 이어지는 박
 // 원본 11~12마디의 A D F#7 | Bm E7 A D는 코드가 한 마디에 4개라 칸에 들어가지 않아 1·4·5로 줄임: A D | A (4박 D는 13마디 D와 같아 뺌)
 // 찬송가 끝의 "아멘"은 넣지 않음
 const TIME = "4/4";
 const rows = [
-  ["[D]Joy-ful, joy-ful, | All Thy works with | Thou art giv-ing | Mor-tals join the",
-   "[A]we a-dore Thee, | joy sur-round Thee, | and for-giv-ing, | might-y cho-rus",
-   "[D]God of glo-ry, | Earth and heav'n re- | Ev-er bless-ing, | Which the morn-ing",
-   "[A]Lord of love; | flect Thy rays; | ev-er blest, | stars be-gan;"],
-  ["[D]Hearts un-fold like | Stars and an-gels | Well-spring of the | Fa-ther-love is",
-   "[G]flow'rs be-fore Thee, | sing a-round Thee, | joy of liv-ing, | reign-ing o'er us,",
-   "[D/A]Op'n-ing to the | Cen-ter of un- | O-cean depth of | Broth-er love binds",
-   "[A]sun a- | bro-ken | hap-py | man to [D]bove. | praise. | rest! | man."],
-  ["[A]Melt the | Field and | Thou our | Ev-er [D]clouds of | for-est, | Fa-ther, | sing-ing,",
-   "[A]sin and | vale and | Christ our | march we [D]sad-ness; | moun-tain, | Broth-er, | on-ward,",
-   "[A]Drive the | Flow'ry | All who | Vic-tors [D]dark of | mead-ow, | live in | in the",
-   "[A]doubt a-way; / Giv- | flash-ing sea, / Chant- | love are Thine; / Teach | midst of strife; / Joy-"],
-  ["[D]-er of im- | -ing bird and | -us how to | -ful mu-sic",
-   "[G]mor-tal glad-ness, | flow-ing foun-tain, | love each oth-er, | leads us sun-ward",
-   "[D/A]Fill us with the | Call us to re- | Lift us to the | In the tri-umph",
-   "[A]light of | joice in | joy di- | song of [D]day! | Thee. | vine. | life."],
+  ["[D]기뻐하며 | Joy-ful, joy-ful, | All Thy works with | Thou art giv-ing | Mor-tals join the",
+   "[A]경배하세 | we a-dore Thee, | joy sur-round Thee, | and for-giv-ing, | might-y cho-rus",
+   "[D]영광의주 | God of glo-ry, | Earth and heav'n re- | Ev-er bless-ing, | Which the morn-ing",
+   "[A]하나님 | Lord of love; | flect Thy rays; | ev-er blest, | stars be-gan;"],
+  ["[D]주앞에서 | Hearts un-fold like | Stars and an-gels | Well-spring of the | Fa-ther-love is",
+   "[G]우리마음 | flow'rs be-fore Thee, | sing a-round Thee, | joy of liv-ing, | reign-ing o'er us,",
+   "[D/A]피어나는 | Op'n-ing to the | Cen-ter of un- | O-cean depth of | Broth-er love binds",
+   "[A]꽃같 | sun a- | bro-ken | hap-py | man to [D]아 | bove. | praise. | rest! | man."],
+  ["[A]죄와 | Melt the | Field and | Thou our | Ev-er [D]슬픔 | clouds of | for-est, | Fa-ther, | sing-ing,",
+   "[A]사라 | sin and | vale and | Christ our | march we [D]지고 | sad-ness; | moun-tain, | Broth-er, | on-ward,",
+   "[A]의심 | Drive the | Flow'ry | All who | Vic-tors [D]구름 | dark of | mead-ow, | live in | in the",
+   "[A]걷히니 / 변- | doubt a-way; / Giv- | flash-ing sea, / Chant- | love are Thine; / Teach | midst of strife; / Joy-"],
+  ["[D]-함없는 | -er of im- | -ing bird and | -us how to | -ful mu-sic",
+   "[G]기쁨의주 | mor-tal glad-ness, | flow-ing foun-tain, | love each oth-er, | leads us sun-ward",
+   "[D/A]밝은빛을 | Fill us with the | Call us to re- | Lift us to the | In the tri-umph",
+   "[A]주시 | light of | joice in | joy di- | song of [D]네 | day! | Thee. | vine. | life."],
 ];
 
 // 원본 D장조를 반음 단위로 옮김 (D→D: 0, D→G: +5, D→A: +7)
