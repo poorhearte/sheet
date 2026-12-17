@@ -56,10 +56,20 @@
   /* 칸마다 남는 폭만큼 글자를 키움 (--k 배, 가사가 작을 때만, rule.txt 8) */
   .ly { font-size: calc(var(--ly) * var(--k, 1)); }
   .ly span { transform: scaleY(calc(var(--sy, 1) / var(--k, 1))); }
-  /* 박자표 */
-  .time { position: absolute; left: 6px; top: 100%; transform: translateY(-50%); font-size: calc(var(--ch) * 0.85); font-weight: bold; line-height: 1.25; text-align: center; }
+  /* 박자표: 가로줄 위(코드 왼쪽)에 */
+  .time { position: absolute; left: 6px; bottom: 6px; font-size: calc(var(--ch) * 0.85); font-weight: bold; line-height: 1.25; text-align: center; }
   .has-time .ch { padding-left: calc(var(--ch) * 0.85 + 12px); }
-  .has-time .lys { padding-left: calc(var(--ly) * 0.6 + 16px); }
+  /* 각 박의 첫 가사(또는 "-"): 글자 뒤에 형광 노랑 V 표시 (요청, rule.txt 15) */
+  .ly { position: relative; z-index: 0; }
+  .ly em { position: relative; font-style: normal; }
+  .ly em::before { content: "V"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1;
+    font-family: Arial, sans-serif; font-size: 1.25em; font-weight: 900; color: #FFEB3B; letter-spacing: 0; }
+  /* "-"만 있는 박도 V가 보이게 한 칸 폭을 주고, V는 원래 크기 그대로 */
+  .ly em.beat { display: inline-block; min-width: 1em; text-align: center; font-size: 0.67em; }
+  .ly em.beat::before { font-size: 1.87em; }
+  /* 박 첫 글자 상자를 모두 한 줄 높이로 고정해 V 높이를 맞춤 */
+  .ly em { display: inline-block; height: 1.2em; line-height: 1.2em; vertical-align: top; }
+  .ly em.beat { height: calc(1.2em / 0.67); line-height: calc(1.2em / 0.67); }
 </style>
 </head>
 <body>
@@ -75,14 +85,16 @@
 // 1·4·5 코드로만: 23마디 B7(2) → E(5) (울면안돼처럼 2 → 5). 가락은 그대로
 const TIME = "4/4";
 const rows = [
-  ["[A]창밖을 보라", "[A]창밖을 보라", "[A]흰눈이 내린", "[E7]다"],
-  ["[E7]창밖을 보라", "[E7]창밖을 보라", "[E7]찬겨울이 왔", "[A]다"],
-  ["[A]썰매를 타는", "[A]어린애들은", "[A]해가는줄도 모르", "[E7]고"],
-  ["[E7]눈길위에다", "[E7]썰매를 깔고", "[E7]즐겁게 달린", "[A]다"],
-  ["[D]긴긴해가", "[D]다가고", "[A]어둠이 오", "[A7]면"],
-  ["[D]오색빛이", "[D]찬란한", "[E7]거리거리에", "[E7]성탄빛"],
-  ["[A]추운겨울이", "[A]다가기전에", "[A]마음껏 즐기", "[E7]자"],
-  ["[E7]맑고흰눈이", "[E7]새봄빛속에", "[E7]사라지기 전", "[A]에"],
+  // 4/4박자: "^"로 한 마디를 1~4박 네 칸으로 나누고, 칸마다 첫 글자(또는 "-")에 형광 V 표시 (요청)
+  // 원본은 음표 없는 코드 악보라서, 박 위치는 원본 가사 글자 간격(박 길이에 비례해 띄어 씀)으로 추정
+  ["[A]창^밖을^보^라", "[A]창^밖을^보^라", "[A]흰^눈^이^내린", "[E7]다^-^-^-"],
+  ["[E7]창^밖을^보^라", "[E7]창^밖을^보^라", "[E7]찬^겨^울이^왔", "[A]다^-^-^-"],
+  ["[A]썰매^를^타^는", "[A]어린^애^들^은", "[A]해가^는^줄도^모르", "[E7]고^-^-^-"],
+  ["[E7]눈길^위^에^다", "[E7]썰매^를^깔^고", "[E7]즐^겁게^-^달린", "[A]다^-^-^-"],
+  ["[D]긴^긴^해^가", "[D]다^가^고^-", "[A]어^둠^이^오", "[A7]면^-^-^-"],
+  ["[D]오^색^빛^이", "[D]찬^란^한^-", "[E7]거리^-^거리^에", "[E7]성^탄^빛^-"],
+  ["[A]추운^겨^울^이", "[A]다가^기^전^에", "[A]마음^껏^-^즐기", "[E7]자^-^-^-"],
+  ["[E7]맑고^흰^눈^이", "[E7]새봄^빛^속^에", "[E7]사라^지^기^전", "[A]에^-^-^-"],
 ];
 
 // 원본 A장조를 반음 단위로 옮김 (A→D: +5, A→G: -2, A→A: 0)
@@ -122,26 +134,33 @@ rows.forEach((measures, r) => {
     const parts = text.split(/(?=\[)/);
     parts.forEach((part, k) => {
     const [, chord, lyric] = part.match(/^\[([^\]]+)\]\s*(.*)$/);
-    const p = document.createElement("div");
-    const first = r === 0 && i === 0 && k === 0;
-    p.className = "part" + (first ? " has-time" : "");
-    if (parts.length > 1) p.style.flex = "1 1 auto";
-    const time = first ? `<span class="time">${TIME.replace("/", "<br>")}</span>` : "";
     const chordText = (steps, cls) => {
       const c = transpose(chord, steps);
       const hard = !["1", "4", "5"].includes(degree(transpose(chord, 5))); // 원본 A장조 코드를 D장조로 옮겨 도수를 셈
       return `<span class="cn${hard ? " hl" : ""}">${label(c)}</span>` + (cls === DEGREE_KEY ? `<span class="deg">${degree(c)}</span>` : "");
     };
-    const verses = lyric.split("|").map(v => v.trim());
-    const lines = verses.map(v => {
-      const [here, next] = v.split(/\s*\/\s*/);
-      // 끄는 박 "-"는 가사의 약 2/3 크기로 (rule.txt 8)
-      const dash = s => esc(s).replace(/-/g, '<small class="dash">-</small>');
-      return `<div class="ly"><span>${dash(here || " ")}</span>${next ? `<span class="next">${dash(next)}</span>` : ""}</div>`;
-    }).join("");
-    p.innerHTML = `<div class="ch">${time}${KEYS.map(([cls, steps]) => `<i class="${cls}">${chordText(steps, cls)}</i>`).join("")}</div>`
-      + `<div class="lys">${lines}</div>`;
-    m.appendChild(p);
+    // 박 칸의 첫 글자(또는 "-")에 형광 V 표시. 끄는 박 "-"는 가사의 약 2/3 크기로 (rule.txt 8)
+    const markAccent = s => {
+      let done = false;
+      return [...s].map(c => {
+        if (!done && /[가-힣A-Za-z'\-]|𝄽/u.test(c)) { done = true; return c === "-" ? '<em class="beat dash">-</em>' : `<em>${c}</em>`; }
+        return c === "-" ? '<small class="dash">-</small>' : esc(c);
+      }).join("");
+    };
+    const verses = lyric.split("|").map(v => v.trim().split("^"));
+    const nBeats = Math.max(...verses.map(b => b.length));
+    for (let b = 0; b < nBeats; b++) {
+      const p = document.createElement("div");
+      const first = r === 0 && i === 0 && k === 0 && b === 0;
+      p.className = "part" + (first ? " has-time" : "");
+      // 박 칸은 모두 같은 폭
+      p.style.flex = "1 1 0";
+      const time = first ? `<span class="time">${TIME.replace("/", "<br>")}</span>` : "";
+      const lines = verses.map(beats => `<div class="ly"><span>${markAccent((beats[b] || "").trim()) || " "}</span></div>`).join("");
+      p.innerHTML = `<div class="ch">${time}${KEYS.map(([cls, steps]) => `<i class="${cls}">${b === 0 ? chordText(steps, cls) : ""}</i>`).join("")}</div>`
+        + `<div class="lys">${lines}</div>`;
+      m.appendChild(p);
+    }
     });
     row.appendChild(m);  });
   // 가사가 없는 줄(전주)은 가사 칸을 두지 않음 (rule.txt 8)
@@ -177,18 +196,20 @@ const blockedByWidth = !lyEls.every(l => l.scrollWidth <= l.clientWidth);
 // 가사끼리 붙어 보이지 않게 폭에 여유를 조금 둠
 best = Math.floor(best * 0.97 * 4) / 4;
 const ch0 = chFor(best);
-// 2) 남는 높이는 먼저 가사 세로 늘림(최대 3배)에
-let sy = 1;
-for (let s = 3; s >= 1; s -= 0.02) {
-  root.setProperty("--sy", s.toFixed(2));
-  if (fits(best, ch0)) { sy = s; break; }
-}
-root.setProperty("--sy", sy.toFixed(2));
-// 3) 그래도 남으면 코드를 키움
+// 2) 남는 높이는 먼저 코드를 키움 – 가사 세로 늘림은 1.5배로 두고 (rule.txt 15)
+root.setProperty("--sy", "1.5");
+if (!fits(best, ch0)) root.setProperty("--sy", "1");
 let chBest = ch0;
-for (let ch = best * 2; ch >= ch0; ch -= 0.25) {
+for (let ch = best * 1.6; ch >= ch0; ch -= 0.25) {
   if (fits(best, ch)) { chBest = ch; break; }
 }
+// 3) 그래도 남는 높이는 가사 세로 늘림(최대 3배)에
+let sy = parseFloat(root.getPropertyValue("--sy"));
+for (let s = 3; s >= sy; s -= 0.02) {
+  root.setProperty("--sy", s.toFixed(2));
+  if (fits(best, chBest)) { sy = s; break; }
+}
+root.setProperty("--sy", sy.toFixed(2));
 fits(best, chBest);
 // 3-1) 가사가 작은데 긴 마디에 막혔을 때만, 칸마다 남는 폭만큼 그 칸의 가사를 키움 (rule.txt 8)
 const lysEls = [...document.querySelectorAll(".lys")];

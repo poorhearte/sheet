@@ -8,9 +8,9 @@
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   :root { --ly: 22px; --ch: 16px; --d: #1E7B34; --g: #0057B8; --a: #C00000; /* D장조 초록, G장조 파랑, A장조 빨강 (rule.txt 2) */ --line: #555; }
   /* 글꼴 (rule.txt 8): 한글 = 나눔스퀘어 네오 (가사는 Bold), 코드 글자 = Atkinson Hyperlegible */
-  @font-face { font-family: "NanumSquareNeo"; font-weight: 400 700; src: url("../fonts/NanumSquareNeo-cBd.woff2") format("woff2"); }
-  @font-face { font-family: "NanumSquareNeo"; font-weight: 800 900; src: url("../fonts/NanumSquareNeo-dEb.woff2") format("woff2"); }
-  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400 900; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); }
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 400 700; src: url("../../fonts/NanumSquareNeo-cBd.woff2") format("woff2"); }
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 800 900; src: url("../../fonts/NanumSquareNeo-dEb.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400 900; src: url("../../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); }
   html, body { margin: 0; background: #fff; color: #000; font-family: "NanumSquareNeo", "Malgun Gothic", "맑은 고딕", sans-serif; }
   /* 가사를 크게 쓰도록 페이지 여백을 줄임 */
   .page { box-sizing: border-box; width: 210mm; height: 297mm; margin: 0 auto; padding: 4mm 3mm 3mm; overflow: hidden; }
@@ -44,21 +44,28 @@
   .m.last > .part:last-child .ch::after { right: 0; }
   .m.end > .part:last-child .ch::after { width: 4px; box-shadow: -6px 0 0 -1px var(--line); }
   /* 오른쪽에 약 1/4 글자 여유: 다음 마디 가사와 붙어 보이지 않게 */
-  .lys { padding: 2px calc(var(--ly) * 0.25) 0 3px; }
-  .ly { display: flex; gap: 4px; font-size: var(--ly); font-weight: bold; line-height: 1.2; white-space: nowrap; letter-spacing: -0.05em; }
-  .ly { word-spacing: 0.1em; }
-  .ly .dash { font-size: 0.67em; }
-  .ly .next { margin-left: auto; margin-right: 0.5em; text-align: right; }
+  /* 한 마디 = 같은 폭의 2박 칸 (요청: 2/4라 한 마디 2박, 고른 간격으로, rule.txt 15)
+     박 칸은 왼쪽 맞춤이라 박 첫 글자의 V가 위아래 줄끼리 같은 자리에 옴 */
+  .lys { padding: 2px calc(var(--ly) * 0.25) 0 3px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: calc(var(--ly) * 0.3); }
+  .b { font-size: var(--ly); font-weight: bold; line-height: 1.2; white-space: nowrap; letter-spacing: -0.05em; word-spacing: 0.1em; }
+  .b .dash { font-size: 0.67em; }
   /* 가사를 폭은 그대로 두고 세로로만 늘림 (--sy 배, 최대 3배) */
-  .ly { height: calc(var(--ly) * 1.2 * var(--sy, 1)); }
-  .ly span { display: inline-block; transform: scaleY(var(--sy, 1)); transform-origin: top; }
-  /* 칸마다 남는 폭만큼 글자를 키움 (--k 배, 가사가 작을 때만, rule.txt 8) */
-  .ly { font-size: calc(var(--ly) * var(--k, 1)); }
-  .ly span { transform: scaleY(calc(var(--sy, 1) / var(--k, 1))); }
-  /* 박자표 */
-  .time { position: absolute; left: 6px; top: 100%; transform: translateY(-50%); font-size: calc(var(--ch) * 0.85); font-weight: bold; line-height: 1.25; text-align: center; }
+  .b { height: calc(var(--ly) * 1.2 * var(--sy, 1)); }
+  .b span { display: inline-block; transform: scaleY(var(--sy, 1)); transform-origin: top; }
+  /* 박 V 표시: 박 첫 글자 뒤에 형광 노랑 V를 겹쳐 그림 (rule.txt 15) */
+  .b em { position: relative; font-style: normal; }
+  .b em::before { content: "V"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1;
+    font-family: Arial, sans-serif; font-size: 1.25em; font-weight: 900; color: #FFEB3B; letter-spacing: 0; }
+  /* 글자가 없는 박(끄는 음)의 V: 폭 0, 글자 하나 자리의 가운데에 */
+  .b em.slot { display: inline-block; width: 0; height: 1.2em; margin-left: 0.45em; vertical-align: top; }
+  /* 박자표: 가로줄 위(코드 왼쪽)에 (요청) */
+  .time { position: absolute; left: 6px; bottom: 6px; font-size: calc(var(--ch) * 0.85); font-weight: bold; line-height: 1.25; text-align: center; }
   .has-time .ch { padding-left: calc(var(--ch) * 0.85 + 12px); }
-  .has-time .lys { padding-left: calc(var(--ly) * 0.6 + 16px); }
+  /* 줄마다 첫 마디 가사 앞에 가사 줄 번호 동그라미 (요청: 앞 16마디 ①한글 ②~⑤영어 1~4절, 후렴 ①한글 ②영어)
+     세로로 늘린 글자의 가운데 높이에 오게 */
+  .b .vn { display: inline-block; vertical-align: top; width: 1.3em; height: 1.3em; line-height: 1.3em; border-radius: 50%;
+    background: #777; color: #fff; font-size: calc(var(--ly) * 0.9); text-align: center; letter-spacing: 0; margin-right: 0.15em;
+    margin-top: calc(var(--ly) * (0.6 * var(--sy, 1) - 0.585)); }
 </style>
 </head>
 <body>
@@ -72,29 +79,31 @@
 // 코드·마디·가사는 145_징글벨_악보.png(G장조 2/4 오선 악보, 32마디) 기준
 // 앞 16마디는 "한국어 | 영어 1절 | 2절 | 3절 | 4절" 다섯 줄, 뒤 16마디(후렴)는 "한국어 | 영어" 두 줄 (rule.txt 7)
 // 영어 가사는 145_징글벨_영어가사.png 기준. 앞 16마디 = 영어 1~4절(같은 가락), 뒤 16마디 = 후렴(Jingle bells)
-// " / " 뒤의 가사는 다음 마디로 이어지는 가사라서 마디 오른쪽 끝에 붙임 (예: "snow / in a")
+// " / " 뒤의 가사는 다음 마디로 이어지는 가사라서 2박 자리에 둠 (예: "snow / in a")
+// 한 마디 = 2박 (요청). "^"는 박 나눔: 앞은 1박, 뒤는 2박. 박 자리는 145_징글벨_악보.png의 음표 기준
+// (8분음표 4개 마디는 앞 두 음이 1박, 뒤 두 음이 2박. 영어는 강세 있는 음절이 박 첫머리에 오게)
 const TIME = "2/4";
 const rows = [
-  ["[G]흰눈 사이 | Dashing through the | A day or two a | A day or two a | Now the ground is",
-   "[G]로 𝄽 | snow / in a | go / I | go / the | white 𝄽",
-   "[G]썰매를 타 | one horse open | thought I'd take a | story I must | Go it while you're",
-   "[C]고 𝄽 | sleigh 𝄽 | ride 𝄽 | tell 𝄽 | young 𝄽"],
-  ["[C]달리는 기 | O'er the fields we | And soon, Miss Fanny | I went out on the | Take the girls to",
-   "[D7]분 𝄽 | go 𝄽 | Bright 𝄽 | snow 𝄽 | night 𝄽",
-   "[D7]상쾌도 하 | laughing all the | was seated by my | and on my back I | and sing this sleighing",
+  ["[G]흰눈^사이 | Dashing^through the | A day^or two a | A day^or two a | Now the^ground is",
+   "[G]로^𝄽 | snow / in a | go / I | go / the | white^𝄽",
+   "[G]썰매^를 타 | one horse^open | thought I'd^take a | story^I must | Go it^while you're",
+   "[C]고^𝄽 | sleigh^𝄽 | ride^𝄽 | tell^𝄽 | young^𝄽"],
+  ["[C]달리^는 기 | O'er the^fields we | And soon,^Miss Fanny | I went^out on the | Take the^girls to",
+   "[D7]분^𝄽 | go^𝄽 | Bright^𝄽 | snow^𝄽 | night^𝄽",
+   "[D7]상쾌^도 하 | laughing^all the | was seated^by my | and on my^back I | and sing this^sleighing",
    "[G]다- | way- | side- | fell- | song-"],
-  ["[G]종이 울려 | Bells on bobtail | The horse was lean and | A gent was riding | Just get a bobtailed",
-   "[G]서 𝄽 | ring 𝄽 | lank 𝄽 | by 𝄽 | bay 𝄽",
-   "[G]장단 맞추 | making spirits | misfortune seemed his | in a one horse open | Two forty as his",
-   "[C]니 𝄽 | bright / what | lot / he | sleigh / he | speed / hitch"],
-  ["[C]흥겨워서 | fun it is to | got into a | laughed as there I | him to an o-",
-   "[D7]소리높여 | ride and sing a | drifted bank and | sprawling lie but | pen sleigh and",
-   "[D7]노래부르 | sleighing song to | then we got up | quickly drove a | crack! you'll take the",
-   "[G]자 𝄽 | night 𝄽 | set 𝄽 | way 𝄽 | lead 𝄽"],
-  ["[G]종소리 | Jingle bells", "[G]울려라 | jingle bells", "[G]종소리 울 | jingle all the", "[G]려 𝄽 | way 𝄽"],
-  ["[C]우리썰매 | Oh what fun it", "[G]빨리달려 | is to ride in", "[D7]종소리 울 | one horse o-", "[D7]려라 | pen sleigh"],
-  ["[G]종소리 | Jingle bells", "[G]울려라 | jingle bells", "[G]종소리 울 | jingle all the", "[G]려 𝄽 | way 𝄽"],
-  ["[C]기쁜노래 | Oh what fun it", "[G]부르면서 | is to ride in a", "[D7]빨리달리 | one horse open", "[G]자- | sleigh-"],
+  ["[G]종이^울려 | Bells on^bobtail | The horse was^lean and | A gent was^riding | Just get a^bobtailed",
+   "[G]서^𝄽 | ring^𝄽 | lank^𝄽 | by^𝄽 | bay^𝄽",
+   "[G]장단^맞추 | making^spirits | misfortune^seemed his | in a one^horse open | Two forty^as his",
+   "[C]니^𝄽 | bright / what | lot / he | sleigh / he | speed / hitch"],
+  ["[C]흥겨^워서 | fun it^is to | got into^a | laughed as^there I | him to^an o-",
+   "[D7]소리^높여 | ride and^sing a | drifted^bank and | sprawling^lie but | pen sleigh^and",
+   "[D7]노래^부르 | sleighing^song to | then we^got up | quickly^drove a | crack! you'll^take the",
+   "[G]자^𝄽 | night^𝄽 | set^𝄽 | way^𝄽 | lead^𝄽"],
+  ["[G]종소^리 | Jingle^bells", "[G]울려^라 | jingle^bells", "[G]종소^리 울 | jingle^all the", "[G]려^𝄽 | way^𝄽"],
+  ["[C]우리^썰매 | Oh what^fun it", "[G]빨리^달려 | is to^ride in", "[D7]종소^리 울 | one horse^o-", "[D7]려^라 | pen^sleigh"],
+  ["[G]종소^리 | Jingle^bells", "[G]울려^라 | jingle^bells", "[G]종소^리 울 | jingle^all the", "[G]려^𝄽 | way^𝄽"],
+  ["[C]기쁜^노래 | Oh what^fun it", "[G]부르^면서 | is to^ride in a", "[D7]빨리^달리 | one horse^open", "[G]자- | sleigh-"],
 ];
 
 // 원본 G장조를 반음 단위로 옮김 (G→D: -5, G→G: 0, G→A: +2)
@@ -141,11 +150,17 @@ rows.forEach((measures, r) => {
     };
     // 한국어 | 영어 가사를 위아래 두 줄로 (rule.txt 7)
     const verses = lyric.split("|").map(v => v.trim());
-    const lines = verses.map(v => {
+    // 끄는 박 "-"는 가사의 약 2/3 크기로 (rule.txt 8)
+    const dash = s => esc(s).replace(/-/g, '<small class="dash">-</small>');
+    // 박 칸 하나: 첫 글자에 V, 빈 박(끄는 음)은 V만 (rule.txt 15)
+    const cell = s => !s ? '<em class="slot"></em>' : `<em>${esc([...s][0])}</em>${dash([...s].slice(1).join(""))}`;
+    const lines = verses.map((v, j) => {
       const [here, next] = v.split(/\s*\/\s*/);
-      // 끄는 박 "-"는 가사의 약 2/3 크기로 (rule.txt 8)
-      const dash = s => esc(s).replace(/-/g, '<small class="dash">-</small>');
-      return `<div class="ly"><span>${dash(here || " ")}</span>${next ? `<span class="next">${dash(next)}</span>` : ""}</div>`;
+      const beats = (here || "").split("^").map(s => s.trim());
+      if (beats.length < 2) beats.push("");
+      if (next) beats[1] = next.trim();
+      const vn = i === 0 ? `<b class="vn">${j + 1}</b>` : "";
+      return beats.map((s, bi) => `<div class="b">${bi === 0 ? vn : ""}<span>${cell(s)}</span></div>`).join("");
     }).join("");
     p.innerHTML = `<div class="ch">${time}${KEYS.map(([cls, steps]) => `<i class="${cls}">${chordText(steps, cls)}</i>`).join("")}</div>`
       + `<div class="lys">${lines}</div>`;
@@ -160,7 +175,7 @@ rows.forEach((measures, r) => {
 Promise.all([document.fonts.load('bold 20px NanumSquareNeo'), document.fonts.load('800 20px NanumSquareNeo'), document.fonts.load('800 20px "Atkinson Hyperlegible"')]).then(() => {
 const page = document.querySelector(".page");
 const root = document.documentElement.style;
-const lyEls = [...document.querySelectorAll(".ly")];
+const lyEls = [...document.querySelectorAll(".b")];
 const chEls = [...document.querySelectorAll(".ch")];
 const widthOK = () => chEls.every(c => c.scrollWidth <= c.clientWidth) && lyEls.every(l => l.scrollWidth <= l.clientWidth);
 function fits(ly, ch) {
@@ -195,20 +210,6 @@ for (let ch = best * 2; ch >= ch0; ch -= 0.25) {
   if (fits(best, ch)) { chBest = ch; break; }
 }
 fits(best, chBest);
-// 3-1) 가사가 작은데 긴 마디에 막혔을 때만, 칸마다 남는 폭만큼 그 칸의 가사를 키움 (rule.txt 8)
-const lysEls = [...document.querySelectorAll(".lys")];
-const ks = lysEls.map(lys => {
-  let k = sy;
-  for (const l of lys.querySelectorAll(".ly")) {
-    const spans = [...l.children];
-    const em = parseFloat(getComputedStyle(l).fontSize);
-    const w = spans.reduce((s, e) => s + e.getBoundingClientRect().width, 0) + (spans.length > 1 ? 4 + em : 0);
-    if (w > 0 && /\S/.test(l.textContent)) k = Math.min(k, (l.clientWidth / w) * 0.9);
-  }
-  return Math.max(1, k);
-});
-const sorted = [...ks].sort((a, b) => a - b);
-const median = sorted[Math.floor(sorted.length / 2)] || 1;
 // 칸마다 가사를 따로 키우는 효과는 쓰지 않음 – 모든 가사 크기를 같게 (요청)
 // 4) 그래도 남는 높이는 가사 있는 줄 사이에만 나누고, 마지막 줄 아래에는 두지 않음
 const rowEls = [...document.querySelectorAll(".row")];

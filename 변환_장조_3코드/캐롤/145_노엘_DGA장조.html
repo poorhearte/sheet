@@ -8,9 +8,9 @@
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   :root { --ly: 22px; --ch: 16px; --d: #1E7B34; --g: #0057B8; --a: #C00000; /* D장조 초록, G장조 파랑, A장조 빨강 (rule.txt 2) */ --line: #555; }
   /* 글꼴 (rule.txt 8): 한글 = 나눔스퀘어 네오 (가사는 Bold), 코드 글자 = Atkinson Hyperlegible */
-  @font-face { font-family: "NanumSquareNeo"; font-weight: 400 700; src: url("../fonts/NanumSquareNeo-cBd.woff2") format("woff2"); }
-  @font-face { font-family: "NanumSquareNeo"; font-weight: 800 900; src: url("../fonts/NanumSquareNeo-dEb.woff2") format("woff2"); }
-  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400 900; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); }
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 400 700; src: url("../../fonts/NanumSquareNeo-cBd.woff2") format("woff2"); }
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 800 900; src: url("../../fonts/NanumSquareNeo-dEb.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400 900; src: url("../../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); }
   html, body { margin: 0; background: #fff; color: #000; font-family: "NanumSquareNeo", "Malgun Gothic", "맑은 고딕", sans-serif; }
   .page { box-sizing: border-box; width: 210mm; height: 297mm; margin: 0 auto; padding: 4mm 3mm 3mm; overflow: hidden; }
   .title { position: relative; display: flex; justify-content: center; align-items: center; gap: 14px; min-height: 50px; margin-bottom: 8px; }
@@ -38,19 +38,31 @@
   .m.last > .part:last-child .ch::after { right: 0; }
   .m.end > .part:last-child .ch::after { width: 4px; box-shadow: -6px 0 0 -1px var(--line); }
   /* 가사: 1~4절을 위아래로 (rule.txt 7) */
-  .lys { padding: 2px 1px 0 3px; }
-  .ly { display: flex; gap: 4px; font-size: var(--ly); font-weight: bold; line-height: 1.2; white-space: nowrap; letter-spacing: -0.05em; }
-  /* 나눔스퀘어 네오는 띄어쓰기가 좁아 단어 사이를 조금 넓힘 (rule.txt 8) */
-  .ly { word-spacing: 0.1em; }
-  .ly .dash { font-size: 0.67em; }
-  /* 다음 마디로 이어지는 가사는 마디 오른쪽 끝에, 마디선 앞에서 살짝 띄움 (rule.txt 6) */
-  .ly .next { margin-left: auto; margin-right: 0.5em; }
+  /* 한 마디 = 같은 폭의 3박 칸 (요청: 3박이 고른 간격으로, rule.txt 15). 절마다 같은 박은 위아래로 맞춤 */
+  .lys { padding: 2px 1px 0 3px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 4px; }
+  .b { font-size: var(--ly); font-weight: bold; line-height: 1.2; white-space: nowrap; letter-spacing: -0.05em; text-align: center; }
+  .b .dash { font-size: 0.67em; }
   /* 가사를 폭은 그대로 두고 세로로만 늘림 (--sy 배) */
-  .ly { height: calc(var(--ly) * 1.2 * var(--sy, 1)); }
-  .ly span { display: inline-block; transform: scaleY(var(--sy, 1)); transform-origin: top; }
+  .b { height: calc(var(--ly) * 1.2 * var(--sy, 1)); }
+  .b span { display: inline-block; transform: scaleY(var(--sy, 1)); transform-origin: top; }
+  /* 박 V 표시: 박 첫 글자 뒤에 형광 노랑 V를 겹쳐 그림 (rule.txt 15) */
+  .b em { position: relative; font-style: normal; }
+  .b em::before { content: "V"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1;
+    font-family: Arial, sans-serif; font-size: 1.25em; font-weight: 900; color: #FFEB3B; letter-spacing: 0; }
+  /* 글자가 없는 박(끄는 음·쉼표)의 V: 폭 0으로 칸 가운데에 */
+  .b em.slot { display: inline-block; width: 0; height: 1.2em; vertical-align: top; }
+  /* 끄는 박 "-"만 있는 박: "-"는 작게, V는 다른 박과 같은 크기로 */
+  .b em.dash { font-size: 0.67em; }
+  .b em.dash::before { font-size: 1.87em; transform: translate(-50%, -62%); }
   /* 박자표는 줄 왼쪽 위(가로줄 위)에 */
   .time { position: absolute; left: 6px; bottom: 6px; font-size: calc(var(--ch) * 0.85); font-weight: bold; line-height: 1.25; text-align: center; }
   .has-time .ch { padding-left: calc(var(--ch) * 0.85 + 12px); }
+  /* 줄마다 첫 마디 가사 앞에 절 번호 동그라미 ①~④ (요청). 세로로 늘린 글자의 가운데 높이에 오게 */
+  .b .vn { display: inline-block; vertical-align: top; width: 1.3em; height: 1.3em; line-height: 1.3em; border-radius: 50%;
+    background: #777; color: #fff; font-size: calc(var(--ly) * 0.9); text-align: center; letter-spacing: 0; margin-right: 0.15em;
+    margin-top: calc(var(--ly) * (0.6 * var(--sy, 1) - 0.585)); }
+  /* 번호 바로 뒤가 빈 박(못갖춘마디)이면 V가 번호와 겹치지 않게 띄움 */
+  .b .vn + span .slot { margin-left: 0.55em; }
 </style>
 </head>
 <body>
@@ -87,7 +99,19 @@ const fill = (pat, verses) => pat.split(" ; ").map(part => {
   return chord + lines.join(" | ");
 }).join(" ; ");
 const sec1 = PATTERN.map(p => fill(p, L1));
+// 요청: "자- 던" 마디는 뒤의 5번(원본 A)을 빼고 마디 전체가 1번(원본 D)
+sec1[5] = fill("[D]{12}- {13}", L1);
+// 요청: "목- 자" 마디는 마디 전체가 1번(원본 D) (처음엔 5번이었다가 다시 요청으로 1번)
+sec1[6] = fill("[D]{14}- {15}", L1);
+// 요청: "에 한-" 마디도 5번(원본 A) → 1번(원본 D), 마디 전체가 1번
+sec1[1] = fill("[D]{4} {5}-", L1);
 const sec2 = PATTERN.map(p => fill(p, L2));
+// 요청: "이 전-" 마디는 5번(원본 A) → 1번(원본 D), 마디 전체가 1번
+sec2[1] = fill("[D]{4} {5}-", L2);
+// 요청: "소- 식" 마디도 뒤의 5번(원본 A)을 빼고 마디 전체가 1번(원본 D)
+sec2[5] = fill("[D]{12}- {13}", L2);
+// 요청: "들- 었" 마디도 마디 전체가 1번(원본 D) (처음엔 5번이었다가 다시 요청으로 1번)
+sec2[6] = fill("[D]{14}- {15}", L2);
 const measures = [
   // 못갖춘마디: 첫 가사만 오른쪽에
   "[D]/ " + L1.map(v => [...v][0] + "-").join(" | / "),
@@ -95,9 +119,13 @@ const measures = [
   "[D]" + L1.map((v, k) => [...v][15] + " / " + [...L2[k]][0] + "-").join(" | "),
   ...sec2,
   // 후렴
-  "[D]네 ; [A7]노-", "[D]엘- 노-", "[A]엘 ; [D]노-", "[G]엘 노", "[D]엘",
-  "[G]이스 라 엘", "[D]왕 - ; [A]이", "[D]나- ; [A7]셨", "[D]네",
+  "[D]네 노-","[D]엘- 노-", "[D]엘 노-", "[G]엘 노", "[D]엘",
+  "[G]이스 라 엘", "[D]왕 - 이", "[A]나- 셨", "[D]네",
   // "왕 - 이" 마디의 괄호 코드 (G)는 요청으로 뺌
+  // 후렴 첫 "네 노-" 마디는 요청으로 뒤의 5번(원본 A7)을 빼고 마디 전체가 1번(원본 D)
+  // 후렴 "엘 노-" 마디(셋째)도 요청으로 앞의 5번(원본 A)을 빼고 마디 전체가 1번(원본 D)
+  // 후렴 "왕 - 이" 마디는 요청으로 뒤의 5번(원본 A)을 빼고 마디 전체가 1번(원본 D)
+  // 후렴 "나- 셨" 마디는 요청으로 앞의 1번(원본 D)을 빼고 마디 전체가 5번(원본 A)
   // 마지막 "아멘"(G D 두 마디)은 요청으로 뺌
 ];
 const rows = [];
@@ -153,9 +181,20 @@ rows.forEach((ms, r) => {
       if (verses.length > 1 && verses.every(v => v === verses[0])) verses = [verses[0]];
       // 끄는 박 "-"는 가사의 약 2/3 크기로 (rule.txt 8)
       const dash = s => esc(s).replace(/-/g, '<small class="dash">-</small>');
-      const lines = verses.map(v => {
+      // 박 칸 하나: 첫 글자에 V, 빈 박은 V만
+      const cell = s => !s ? '<em class="slot"></em>'
+        : s === "-" ? '<em class="dash">-</em>'
+        : `<em>${esc([...s][0])}</em>${dash([...s].slice(1).join(""))}`;
+      // 3/4 박 자리 (원본 악보 기준): 가사 1개 = 1박, 2개 = 1·3박 (2박은 앞 음을 끎), 3개 = 1·2·3박
+      // " / " 뒤(다음 마디로 이어지는 못갖춘 가사)는 3박
+      const lines = verses.map((v, j) => {
         const [here, next] = v.split(/\s*\/\s*/);
-        return `<div class="ly"><span>${dash(here || " ")}</span>${next ? `<span class="next">${dash(next)}</span>` : ""}</div>`;
+        const t = (here || "").trim() ? here.trim().split(/\s+/) : [];
+        const beats = t.length === 3 ? t : t.length === 2 ? [t[0], "", t[1]] : [t[0] || "", "", ""];
+        if (next) beats[2] = next.trim();
+        // 줄마다 첫 마디 가사 앞에 절 번호 동그라미 (요청). 한 줄뿐인 후렴에는 넣지 않음
+        const vn = i === 0 && pi === 0 && verses.length > 1 ? `<b class="vn">${j + 1}</b>` : "";
+        return beats.map((s, bi) => `<div class="b">${bi === 0 ? vn : ""}<span>${cell(s)}</span></div>`).join("");
       }).join("");
       // 칸 폭 비율: 가사 글자 수와 코드(+번호 동그라미) 길이 중 큰 쪽 – 코드끼리 겹치지 않게
       const chordLen = chord.length * 1.6 + 2.8;
@@ -176,7 +215,7 @@ rows.forEach((ms, r) => {
 Promise.all([document.fonts.load('bold 20px NanumSquareNeo'), document.fonts.load('800 20px NanumSquareNeo'), document.fonts.load('800 20px "Atkinson Hyperlegible"')]).then(() => {
 const page = document.querySelector(".page");
 const root = document.documentElement.style;
-const lyEls = [...document.querySelectorAll(".ly")];
+const lyEls = [...document.querySelectorAll(".b")];
 const mEls = [...document.querySelectorAll(".m")];
 // 코드는 칸 폭 계산에 넣지 않고(옆 칸으로 이어져도 됨, rule.txt 8), 한 마디 안의 코드끼리 겹치지 않는지만 봄
 function chordsOk(m) {
