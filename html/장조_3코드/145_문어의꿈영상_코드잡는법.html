@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>문어의 꿈 영상 버전 – 주법과 코드 잡는 법</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+  :root { --d: #1E7B34; --g: #0057B8; --a: #C00000; }
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 400 700; src: url("../../fonts/NanumSquareNeo-cBd.woff2") format("woff2"); }
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 800 900; src: url("../../fonts/NanumSquareNeo-dEb.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400 900; src: url("../../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); }
+  html, body { margin: 0; background: #fff; color: #111; font-family: "NanumSquareNeo", "Malgun Gothic", sans-serif; }
+  .page { width: 210mm; height: 297mm; margin: 0 auto; padding: 7mm 8mm 5mm; overflow: hidden; }
+  h1 { font-size: 25px; margin: 0 0 2px; font-weight: 900; }
+  .sub { font-size: 13px; font-weight: 700; color: #555; margin-bottom: 8px; }
+  h2 { font-size: 17px; font-weight: 900; margin: 7px 0 4px; padding-bottom: 3px; border-bottom: 2px solid #333; }
+  .style { font-size: 13px; font-weight: 700; line-height: 1.5; }
+  .style ul { margin: 0; padding-left: 18px; }
+  .style li { margin: 1px 0; }
+  .pat { display: flex; gap: 14px; margin: 5px 0 2px; }
+  .pbox { flex: 1; border: 1.5px solid #bbb; border-radius: 6px; padding: 5px 8px; }
+  .pbox b.t { display: block; font-size: 13px; font-weight: 900; margin-bottom: 2px; }
+  .pt { border-collapse: collapse; margin: 2px 0; } .pt th, .pt td { width: 38px; text-align: center; font-family: "Atkinson Hyperlegible", Arial, sans-serif; font-weight: 800; } .pt th { font-size: 12px; color: #777; } .pt td { font-size: 19px; height: 24px; } .pt .gh { font-size: 13px; color: #999; }
+  .pbox .beats, .pbox .strum { font-family: "Atkinson Hyperlegible", Consolas, monospace; font-weight: 800; white-space: pre; }
+  .pbox .beats { font-size: 13px; color: #777; }
+  .pbox .strum { font-size: 19px; letter-spacing: 0.02em; }
+  .pbox .note { font-size: 11.5px; color: #444; font-weight: 700; }
+  .key { margin-top: 6px; }
+  .key .kt { font-size: 15px; font-weight: 900; margin-bottom: 1px; }
+  .boxes { display: grid; grid-template-columns: repeat(9, 1fr); gap: 2px; }
+  .cb { text-align: center; }
+  .cb .nm { font-family: "Atkinson Hyperlegible", Arial, sans-serif; font-weight: 800; font-size: 16px; line-height: 1.1; }
+  .cb .nm .deg { display: inline-block; margin-left: 3px; width: 17px; height: 17px; line-height: 17px; border-radius: 50%; background: #777; color: #fff; font-size: 12px; vertical-align: 1px; }
+  .cb .nm.hl span.cn { background: #FFEB3B; padding: 0 2px; border-radius: 2px; }
+  .cb svg { display: block; margin: 0 auto; }
+  .tab { font-family: Consolas, "Courier New", monospace; font-size: 11.5px; font-weight: 700; line-height: 1.08; white-space: pre; margin: 3px 0 0 2px; color: #222; }
+  .legend { font-size: 11.5px; color: #555; font-weight: 700; margin-top: 6px; line-height: 1.45; }
+</style>
+</head>
+<body>
+<div class="page">
+  <h1>문어의 꿈 (영상 버전) – 주법과 코드 잡는 법</h1>
+  <div class="sub">안예은 · Acoustic Ver. 커버 박다빈 &nbsp;|&nbsp; 악보: 145_문어의꿈영상_DGA장조 &nbsp;|&nbsp; 4/4, ♩ = 약 124</div>
+
+  <h2>1. 주법</h2>
+  <div class="style">
+    <ul>
+      <li>영상은 기타 한 대 반주, <b>G장조</b>로 연주(카포 없음). 영상과 같이 치려면 악보의 가운데 <span style="color:var(--g)">G장조 줄</span>을 보면 된다.</li>
+      <li>앞부분("나는 문어 꿈을 꾸는 문어" ~ "시작되는 거야")은 작고 부드럽게, 베이스 음(근음 ↔ 5음)을 번갈아 치는 <b>패턴 ①</b>.</li>
+      <li>"높은 산에"부터, 특히 "야 아아아" · "깊은 바닷속은" 부분은 손목 전체로 크게 긁는 <b>패턴 ②</b> (영상에서 오른손이 크게 움직이는 곳).</li>
+      <li>"이곳은 참 우울해"(마이너 코드)와 마지막 마디는 한 번 크게 치고 길게 울려 끝낸다(↓ ─).</li>
+      <li>D/F#, A/C# 같은 슬래시(/) 코드는 / 뒤의 <b>베이스 음</b>을 엄지(또는 첫 박)로 또렷하게 친다.</li>
+    </ul>
+    <div class="pat">
+      <div class="pbox"><b class="t">패턴 ① 베이스 + 스트로크 (쿵 착 쿵 착착)</b>
+        <table class="pt"><tr><th>1</th><th>&</th><th>2</th><th>&</th><th>3</th><th>&</th><th>4</th><th>&</th></tr><tr><td>B</td><td></td><td>↓</td><td></td><td>B&#39;</td><td></td><td>↓</td><td>↑</td></tr></table>
+        <div class="note">B = 근음(코드 이름 음), B' = 5음(다른 베이스 줄) / ↓ = 다운, ↑ = 업</div></div>
+      <div class="pbox"><b class="t">패턴 ② 8비트 스트로크</b>
+        <table class="pt"><tr><th>1</th><th>&</th><th>2</th><th>&</th><th>3</th><th>&</th><th>4</th><th>&</th></tr><tr><td>↓</td><td></td><td>↓</td><td>↑</td><td><span class=gh>(↓)</span></td><td>↑</td><td>↓</td><td>↑</td></tr></table>
+        <div class="note">(↓) = 3박은 줄에 닿지 않게 손만 내림(헛스윙). 마디 중간에 코드가 바뀌면 3박에서 바꿈</div></div>
+    </div>
+    <div class="note" style="font-size:11.5px;color:#666;font-weight:700">※ 주법은 영상 화면과 소리 분석으로 짐작한 것이라 영상과 똑같지 않을 수 있음. 영상을 들으며 세기와 빠르기를 맞춘다.</div>
+  </div>
+
+  <h2>2. 코드 잡는 법 (위: 코드 그림, 아래: 타브)</h2>
+  <div id="keys"></div>
+  <div class="legend">
+    코드 그림: 세로줄 = 기타 줄(왼쪽이 6번 굵은 줄), 가로줄 = 프렛, ● = 누르는 곳(숫자는 손가락 1 검지 2 중지 3 약지 4 새끼), ○ = 개방현, × = 치지 않는 줄, 굵은 막대 = 바레(한 손가락으로 여러 줄), 왼쪽 숫자 = 시작 프렛<br>
+    타브: e(1번 가는 줄) ~ E(6번 굵은 줄), 숫자 = 누르는 프렛, 0 = 개방현, x = 치지 않음. 노란 코드 = 1·4·5 밖의 어려운 코드(rule.txt 5)
+  </div>
+</div>
+<script>
+// 각 코드: [이름, 번호, 프렛(6번→1번줄, -1=×), 손가락(6번→1번줄, 0=없음), 바레 [프렛, 시작줄(6~1), 끝줄] 또는 null, 어려운 코드]
+const KEYS = [
+  ["g", "G장조 (영상과 같은 조)", [
+    ["G", "1", [3,2,0,0,0,3], [2,1,0,0,0,3], null],
+    ["C", "4", [-1,3,2,0,1,0], [0,3,2,0,1,0], null],
+    ["D", "5", [-1,-1,0,2,3,2], [0,0,0,1,3,2], null],
+    ["C/G", "4", [3,3,2,0,1,0], [3,4,2,0,1,0], null, 1],
+    ["D/F#", "5", [2,-1,0,2,3,2], [1,0,0,2,4,3], null, 1],
+    ["E", "6", [0,2,2,1,0,0], [0,2,3,1,0,0], null, 1],
+    ["B7", "3", [-1,2,1,2,0,2], [0,2,1,3,0,4], null, 1],
+    ["Cm", "4", [-1,3,5,5,4,3], [0,1,3,4,2,1], [3,5,1], 1],
+    ["Cm7", "4", [-1,3,5,3,4,3], [0,1,3,1,2,1], [3,5,1], 1],
+  ]],
+  ["d", "D장조 (악보 맨 위 줄)", [
+    ["D", "1", [-1,-1,0,2,3,2], [0,0,0,1,3,2], null],
+    ["G", "4", [3,2,0,0,0,3], [2,1,0,0,0,3], null],
+    ["A", "5", [-1,0,2,2,2,0], [0,0,1,2,3,0], null],
+    ["G/D", "4", [-1,-1,0,4,3,3], [0,0,0,3,1,2], null, 1],
+    ["A/C#", "5", [-1,4,2,2,2,0], [0,4,1,1,1,0], null, 1],
+    ["B", "6", [-1,2,4,4,4,2], [0,1,3,3,3,1], [2,5,1], 1],
+    ["F#", "3", [2,4,4,3,2,2], [1,3,4,2,1,1], [2,6,1], 1],
+    ["Gm", "4", [3,5,5,3,3,3], [1,3,4,1,1,1], [3,6,1], 1],
+    ["Gm7", "4", [3,5,3,3,3,3], [1,3,1,1,1,1], [3,6,1], 1],
+  ]],
+  ["a", "A장조 (악보 맨 아래 줄)", [
+    ["A", "1", [-1,0,2,2,2,0], [0,0,1,2,3,0], null],
+    ["D", "4", [-1,-1,0,2,3,2], [0,0,0,1,3,2], null],
+    ["E", "5", [0,2,2,1,0,0], [0,2,3,1,0,0], null],
+    ["D/A", "4", [-1,0,0,2,3,2], [0,0,0,1,3,2], null, 1],
+    ["E/G#", "5", [4,-1,2,1,0,0], [4,0,2,1,0,0], null, 1],
+    ["C#", "6", [-1,4,6,6,6,4], [0,1,3,3,3,1], [4,5,1], 1],
+    ["G#", "3", [4,6,6,5,4,4], [1,3,4,2,1,1], [4,6,1], 1],
+    ["Dm", "4", [-1,-1,0,2,3,1], [0,0,0,2,3,1], null, 1],
+    ["Dm7", "4", [-1,-1,0,2,1,1], [0,0,0,2,1,1], null, 1],
+  ]],
+];
+const W = 78, H = 84, L = 16, R = 8, T = 16, FR = 4;
+function svg(frets, fingers, barre) {
+  const used = frets.filter(f => f > 0);
+  const min = Math.min(...used), max = Math.max(...used);
+  const start = max <= FR ? 1 : min;
+  const sx = i => L + i * (W - L - R) / 5, fy = f => T + (f - start + 0.5) * (H - T - 6) / FR;
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="Arial" font-weight="700">`;
+  for (let i = 0; i < 6; i++) s += `<line x1="${sx(i)}" y1="${T}" x2="${sx(i)}" y2="${H - 6}" stroke="#333" stroke-width="1"/>`;
+  for (let f = 0; f <= FR; f++) { const y = T + f * (H - T - 6) / FR; s += `<line x1="${sx(0)}" y1="${y}" x2="${sx(5)}" y2="${y}" stroke="#333" stroke-width="${f === 0 && start === 1 ? 4 : 1}"/>`; }
+  if (start > 1) s += `<text x="2" y="${fy(start) + 4}" font-size="11" fill="#333">${start}</text>`;
+  frets.forEach((f, i) => {
+    if (f === -1) s += `<text x="${sx(i)}" y="${T - 4}" font-size="11" text-anchor="middle" fill="#333">×</text>`;
+    else if (f === 0) s += `<circle cx="${sx(i)}" cy="${T - 8}" r="3.3" fill="none" stroke="#333" stroke-width="1.2"/>`;
+  });
+  if (barre) { const [bf, from, to] = barre; s += `<rect x="${sx(6 - from) - 5}" y="${fy(bf) - 5}" width="${sx(6 - to) - sx(6 - from) + 10}" height="10" rx="5" fill="#222"/>`; }
+  frets.forEach((f, i) => {
+    if (f > 0 && !(barre && f === barre[0] && 6 - i <= barre[1] && 6 - i >= barre[2] && fingers[i] === 1)) {
+      s += `<circle cx="${sx(i)}" cy="${fy(f)}" r="5.6" fill="#222"/>`;
+      if (fingers[i]) s += `<text x="${sx(i)}" y="${fy(f) + 3.8}" font-size="9.5" text-anchor="middle" fill="#fff">${fingers[i]}</text>`;
+    }
+  });
+  if (barre) s += `<text x="${(sx(6 - barre[1]) + sx(6 - barre[2])) / 2}" y="${fy(barre[0]) + 3.6}" font-size="9" text-anchor="middle" fill="#fff">1</text>`;
+  return s + "</svg>";
+}
+function tab(chords) {
+  const names = ["e", "B", "G", "D", "A", "E"], col = 7;
+  const head = "  " + chords.map(c => c[0].padEnd(col)).join("");
+  const lines = names.map((n, s) => n + "|" + chords.map(c => { const f = c[2][5 - s]; const t = f === -1 ? "x" : String(f); return ("-" + t).padEnd(col, "-"); }).join("") + "|");
+  return [head, ...lines].join("\n");
+}
+document.getElementById("keys").innerHTML = KEYS.map(([cls, title, chords]) =>
+  `<div class="key"><div class="kt" style="color:var(--${cls})">${title}</div>`
+  + `<div class="boxes">${chords.map(([nm, deg, fr, fi, ba, hard]) => `<div class="cb"><div class="nm${hard ? " hl" : ""}" style="color:var(--${cls})"><span class="cn">${nm}</span><span class="deg">${deg}</span></div>${svg(fr, fi, ba)}</div>`).join("")}</div>`
+  + `<div class="tab">${tab(chords)}</div></div>`).join("");
+</script>
+</body>
+</html>
