@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>매직 카펫 라이드 (D·G·A 장조, 마디 정렬)</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  :root { --ly: 18px; --ch: 15px; --d: #1E7B34; --g: #0057B8; --a: #C00000; /* rule.txt 2 */ --line: #555; }
+  /* 글꼴 (rule.txt 8) */
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 400 700; src: url("../../fonts/NanumSquareNeo-cBd.woff2") format("woff2"); }
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 800 900; src: url("../../fonts/NanumSquareNeo-dEb.woff2") format("woff2"); }
+  @font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400 900; src: url("../../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); }
+  html, body { margin: 0; background: #fff; color: #000; font-family: "NanumSquareNeo", "Malgun Gothic", "맑은 고딕", sans-serif; }
+  /* 줄이 많은 곡이라 여백 최소 (rule.txt 8) */
+  .page { box-sizing: border-box; width: 210mm; height: 297mm; margin: 0 auto; padding: 1mm 3mm 2mm; overflow: hidden; }
+  .title { display: flex; justify-content: center; align-items: center; gap: 16px; margin-bottom: 3px; }
+  h1 { font-size: 27px; line-height: 1.2; margin: 0; white-space: nowrap; }
+  .info { font-size: 14px; font-weight: bold; line-height: 1.2; white-space: nowrap; }
+  .row { display: grid; grid-template-columns: repeat(4, 1fr); margin-bottom: 4px; }
+  .row.nolyric { margin-bottom: 12px !important; }
+  .m { position: relative; min-width: 0; }
+  .ch { position: relative; border-bottom: 2px solid var(--line); padding: 0 0 2px 6px; }
+  .ch i { font-family: "Atkinson Hyperlegible", Arial, sans-serif; display: block; height: calc(var(--ch) * 1.0); font-size: var(--ch); font-style: normal; font-weight: 800; line-height: 1; white-space: nowrap; }
+  .ch i .cn { display: inline-block; transform: scaleX(1.25); transform-origin: left; margin-right: 0.38em; }
+  .ch i.d { color: var(--d); } .ch i.g { color: var(--g); } .ch i.a { color: var(--a); }
+  /* 못갖춘마디 칸의 조 안내 */
+  .ch i.leg { font-family: "NanumSquareNeo", sans-serif; font-size: calc(var(--ch) * 0.95); }
+  /* 코드 번호: 맨 위 줄에만 (rule.txt 4) */
+  .deg { display: inline-block; margin-left: 0.15em; width: 1.2em; height: 1.2em; line-height: 1.2em; border-radius: 50%; background: #777; color: #fff; font-size: 0.95em; text-align: center; vertical-align: -0.05em; }
+  .ch i .sep { display: inline-block; margin: 0 0.3em; color: #222; }
+  /* 마디선·끝 겹세로줄·도돌이표 (rule.txt 6) */
+  .ch::before, .m.last .ch::after, .m.end .ch::after, .m.re .ch::after { content: ""; position: absolute; bottom: -8px; height: 22px; width: 2px; background: var(--line); }
+  .ch::before { left: 0; }
+  .m.last .ch::after, .m.end .ch::after, .m.re .ch::after { right: 0; }
+  .m.end .ch::after, .m.re .ch::after { width: 4px; box-shadow: -6px 0 0 -1px var(--line); }
+  .m.rs .ch::before { width: 4px; box-shadow: 6px 0 0 -1px var(--line); }
+  .m.re .ch::after, .m.rs .ch::before { bottom: -12px; }
+  .rdot { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: var(--line); }
+  .rdot.up { bottom: 3px; } .rdot.dn { bottom: -10px; }
+  .rdot.l { left: 12px; } .rdot.r { right: 12px; }
+  .m.rs .ch, .m.rs .lys { padding-left: 21px; }
+  .m.re .lys { padding-right: 20px; }
+  /* 1번·2번 괄호 (rule.txt 6) */
+  .row.has-volta { padding-top: 9px; }
+  .volta { position: absolute; left: 1px; right: 2px; top: -5px; height: calc(var(--ch) * 1.5); border-top: 2px solid var(--line); border-left: 2px solid var(--line); padding-left: 4px; font-size: calc(var(--ch) * 0.85); font-weight: 800; line-height: 1.5; color: #222; }
+  .volta { right: 0; } .volta.cont { left: 0; border-left: 0; } .volta.close { right: 4px; }
+  .m.v .ch { padding-left: calc(var(--ch) * 1.6); }
+  /* 세뇨·코다·D.S.·Fine·반복 횟수 */
+  .mk, .mkr { position: absolute; font-family: "Segoe UI Symbol", "NanumSquareNeo", sans-serif; font-weight: 800; color: #222; line-height: 1; white-space: nowrap; }
+  .mk { left: 5px; top: 0; font-size: calc(var(--ch) * 1.5); }
+  .m.has-mk .ch { padding-left: calc(var(--ch) * 1.9); }
+  .mkr { right: 8px; top: 0; font-size: var(--ch); }
+  .mkr.big { font-size: calc(var(--ch) * 1.5); }
+  .m.re .mkr { right: 22px; }
+  /* 가사 */
+  .lys { padding: 2px 1px 0 4px; }
+  .ly { display: flex; gap: 4px; height: calc(var(--ly) * 1.16 * var(--sy, 1)); font-size: calc(var(--ly) * var(--k, 1)); font-weight: bold; line-height: 1.16; white-space: nowrap; letter-spacing: -0.03em; word-spacing: 0.1em; }
+  .ly > span { display: inline-block; transform: scaleY(calc(var(--sy, 1) / var(--k, 1))); transform-origin: top; }
+  .ly .next { margin-left: auto; margin-right: 0.5em; }
+  .ly small { font-size: 0.67em; }
+  /* 첫 박 V 표시 (rule_박자V표시) */
+  .ly em { position: relative; font-style: normal; }
+  .ly em::before { content: "V"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: -1; font-family: Arial, sans-serif; font-size: 1.2em; font-weight: 900; color: #FFEB3B; letter-spacing: 0; }
+  .ly em.hold { display: inline-block; width: 0.75em; text-align: center; }
+  /* 박자표 */
+  .time { position: absolute; left: 6px; top: 100%; transform: translateY(-50%); font-size: calc(var(--ch) * 1.05); font-weight: bold; line-height: 1.2; text-align: center; }
+  .has-time .ch { padding-left: calc(var(--ch) * 1.5); }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="title"><h1>매직 카펫 라이드</h1><div class="info"><div>자우림 (2000) 록 · 작사·작곡 김윤아</div><div>원곡: A major (A장조) key</div></div></div>
+  <div id="song"></div>
+</div>
+<script>
+// 마디·코드·가사 위치는 오선 악보 장조_2코드/매직카펫라이드.jpg (A장조) 기준. 코드는 A7·D7 둘뿐
+// 7코드는 요청으로 모두 살림 (rule.txt 3의 "7코드 → 기본 코드"를 이 곡에는 쓰지 않음)
+// "*" 뒤 글자에 첫 박 V. "*-" = 앞 마디에서 끌어 온 음(붙임줄), "*_" = 글자 없는 첫 박
+// " / " 뒤는 다음 마디로 이어지는 가사, " | " 는 위아래 가사 줄
+// 앞 {…}: ‖: 도돌이 시작, 1. 2. 괄호, S 세뇨, C 코다 / 뒤 {…}: :‖ 도돌이 끝, C 코다로, 나머지는 글자 그대로
+// 가사 없이 A7·D7이 한 마디씩 번갈아 나오는 곳은 한 장에 크게 들어가게 한 칸으로 줄여 씀 (칸 안의 마디 수 = 원본 마디 수)
+//   두 사람 뒤 8마디(D7부터), 이 함께 뒤 7마디(A7부터, 원본은 7마디 쉼표라 코드가 없어 끝부분을 따라 적음), 끝 7마디(A7부터) + D7
+// 앞 {=} = 1번 괄호가 이어지는 마디
+const TIME = "4/4";
+const cells = [
+  "[]/ 이렇게", "[A7]*멋진 파란하", "[D7]*-늘 위로 나르는", "[A7]*마법 융단",
+  "[D7]*-을 타고 이렇게", "[A7]*멋진 푸른 세", "[D7]*-상 속을 나르는", "[A7]*우리 두 사람",
+  "[D7~A7]*-(번갈아 8마디)", "[D7]*_/ 신경", "{‖:}[A7]*쓰지 마요 그 | *웬일인지 인", "[D7]*-렇고 그런 얘 | *-생이 재미없", "[A7]*기들 | *다면",
+  "[D7]*_/ 골치", "[A7]*아픈 일은 내 | *지난 일은 모", "[D7]*-일로 미뤄버 | *-두 다 잊어버", "[A7]*려요",
+  "[D7]*_/ 인생은 | *_/ 기회는", "{S}[A7]*-한번뿐 후회하 | *-한번뿐 실수하", "[D7]*-지 마요 진짜로", "[A7]*-가지고 싶은 걸 | *-해내고 싶은 걸",
+  "{1.}[D7]*-가져요 이렇게", "{=}[A7]*멋진 파란하", "{=}[D7]*-늘 위에 지어진", "{=}[A7]*마법 정원으",
+  "{=}[D7]*-로 와요 색색의", "{=}[A7]*보석 꽃과 노", "{=}[D7]*-루비단 달콤한", "{=}[A7]*우리 두 사람",
+  "{=}[D7]*-{:‖}", "{2.}[D7]*-찾아요 | *-가져요", "[A7]*용감하게 씩", "[D7]*-씩하게 - 오",
+  "[A7]*늘의 당신을 버", "[D7]*-려봐요 이렇게", "[A7]*멋진 파란하", "[D7]*-늘 위로 나르는",
+  "[A7]*마법 융단", "[D7]*-을 타고 이렇게", "[A7]*멋진 장미빛 | *멋진 초록 바", "[D7]*-인생을 당신과 | *-다 속을 달리는",
+  "[A7]*나와 우리 둘 | *빨간 자동차{C}", "[D7]*-이 함께 -", "[A7~D7]*_(번갈아 7마디)", "[D7]*_/ 인생은{D.S.}",
+  "{C}[D7]*-를 타고 이렇게", "[A7]*멋진 푸른 세", "[D7]*-상 속을 나르는", "[A7]*마법 융단",
+  "[D7]*-을 타고 이렇게", "[A7]*멋진 장미빛", "[D7]*-인생을 당신과", "[A7]*나와 우리 둘",
+  "[D7]*-이 함께 -", "[A7~D7]*_(번갈아 7마디)", "[D7]*_{Fine}",
+];
+const rows = [];
+for (let i = 0; i < cells.length; i += 4) rows.push(cells.slice(i, i + 4));
+
+// 원본 A장조를 반음 단위로 옮김 (A→D: +5, A→G: +10, A→A: 0). 코드 줄은 위에서부터 D·G·A
+const NOTES = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+const transpose = (c, n) => c.replace(/^[A-G]#?/, r => NOTES[(NOTES.indexOf(r) + n) % 12]);
+const KEYS = [["d", 5, "D장조: D7 G7"], ["g", 10, "G장조: G7 C7"], ["a", 0, "A장조: A7 D7"]];
+// 코드 번호는 맨 위 D장조 줄에만: D7=1, G7=4 (G·A장조로 세어도 같음)
+const DEG = { A7: 1, D7: 4 };
+const SIGN = { S: "\u{1D10B}", C: "\u{1D10C}" };
+
+const lyricHtml = s => {
+  const mark = t => t
+    .replace(/\*_/, '<em class="hold"></em>').replace(/\*-/, '<em class="hold">-</em>').replace(/\*(.)/, "<em>$1</em>")
+    .replace(/ - ?/g, " <small>-</small> ");
+  const [here, next] = s.split(/\s*\/\s*/);
+  return `<div class="ly"><span>${mark(here) || "&nbsp;"}</span>${next ? `<span class="next">${next}</span>` : ""}</div>`;
+};
+const song = document.getElementById("song");
+rows.forEach((ms, r) => {
+  const row = document.createElement("div");
+  row.className = "row";
+  ms.forEach((raw, i) => {
+    const [, left = "", chord, lyric, right = ""] = raw.match(/^(?:\{([^}]*)\})?\[([^\]]*)\]([^{]*)(?:\{([^}]*)\})?$/);
+    const m = document.createElement("div");
+    const cls = ["m"];
+    if (i === 3) cls.push("last");
+    if (r === rows.length - 1 && i === ms.length - 1) cls.push("end");
+    const rs = left === "‖:", re = right.startsWith(":‖"), volta = /^\d\.$/.test(left), cont = left === "=";
+    if (rs) cls.push("rs");
+    if (re) cls.push("re");
+    if (cont) row.classList.add("has-volta");
+    if (volta) { cls.push("v"); row.classList.add("has-volta"); }
+    if (SIGN[left]) cls.push("has-mk");
+    if (!chord) cls.push("has-time");
+    m.className = cls.join(" ");
+    const rightText = right.replace(":‖", "").trim();
+    const marks = (SIGN[left] ? `<span class="mk">${SIGN[left]}</span>` : "")
+      + (rightText ? `<span class="mkr${SIGN[rightText] ? " big" : ""}">${SIGN[rightText] || rightText}</span>` : "")
+      + (rs ? '<span class="rdot up l"></span><span class="rdot dn l"></span>' : "")
+      + (re ? '<span class="rdot up r"></span><span class="rdot dn r"></span>' : "")
+      + (chord ? "" : `<span class="time">${TIME.replace("/", "<br>")}</span>`);
+    const lines = KEYS.map(([k, n, name]) => chord
+      ? `<i class="${k}">${chord.split("~").map(c => `<span class="cn">${transpose(c, n)}</span>${k === "d" ? `<span class="deg">${DEG[c]}</span>` : ""}`).join('<span class="sep">↔</span>')}</i>`
+      : `<i class="leg ${k}">${name}</i>`).join("");
+    m.innerHTML = `<div class="ch">${marks}${lines}</div><div class="lys">${lyric.split("|").map(v => lyricHtml(v.trim())).join("")}</div>`
+      + (volta ? `<span class="volta">${left}</span>` : cont ? `<span class="volta cont${re ? " close" : ""}"></span>` : "");
+    row.appendChild(m);
+  });
+  // 가사 없는 줄은 가사 칸을 두지 않음 (rule.txt 8)
+  if (ms.every(t => !t.replace(/\{[^}]*\}|\[[^\]]*\]/g, "").trim())) { row.querySelectorAll(".lys").forEach(e => e.remove()); row.classList.add("nolyric"); }
+  song.appendChild(row);
+});
+
+// 글꼴을 다 불러온 뒤에 크기를 계산 (rule.txt 8)
+Promise.all(['bold 20px NanumSquareNeo', '800 20px NanumSquareNeo', '800 20px "Atkinson Hyperlegible"'].map(f => document.fonts.load(f, "가A"))).then(() => {
+  const page = document.querySelector(".page"), root = document.documentElement.style;
+  const lyEls = [...document.querySelectorAll(".ly")];
+  const bottom = () => page.getBoundingClientRect().bottom - parseFloat(getComputedStyle(page).paddingBottom);
+  const fits = (ly, ch, sy) => {
+    root.setProperty("--ly", ly + "px"); root.setProperty("--ch", ch + "px"); root.setProperty("--sy", sy);
+    return lyEls.every(l => l.scrollWidth <= l.clientWidth) && song.getBoundingClientRect().bottom <= bottom();
+  };
+  // 1) 가사를 가장 크게 (줄이 많은 곡이라 코드는 가사의 0.75배, 최소 13px)
+  const chFor = ly => Math.max(ly * 0.75, 13);
+  let ly = 40;
+  while (ly > 9 && !fits(ly, chFor(ly), 1)) ly -= 0.25;
+  // 2) 남는 높이는 가사 세로 늘림 → 코드 → 줄 사이 순서로
+  let sy = 1.4, ch = ly;
+  while (sy > 1 && !fits(ly, chFor(ly), sy)) sy = Math.max(1, +(sy - 0.02).toFixed(2));
+  while (ch > chFor(ly) && !fits(ly, ch, sy)) ch -= 0.25;
+  ch = Math.max(ch, chFor(ly));
+  fits(ly, ch, sy);
+  const rowEls = [...document.querySelectorAll(".row")];
+  rowEls[rowEls.length - 1].style.marginBottom = 0;
+  const free = bottom() - song.getBoundingClientRect().bottom;
+  const gaps = rowEls.slice(0, -1).filter(e => !e.classList.contains("nolyric"));
+  if (free > 0) gaps.forEach(e => e.style.marginBottom = 4 + free / gaps.length + "px");
+  document.body.dataset.size = `ly=${ly} sy=${sy} ch=${ch}`;
+});
+</script>
+</body>
+</html>

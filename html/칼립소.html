@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>칼립소 (Calypso) 주법</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @font-face { font-family: "NanumSquareNeo"; font-weight: 400 700; src: url("../fonts/NanumSquareNeo-cBd.woff2") format("woff2"); }
+  html, body { margin: 0; background: #fff; color: #000; font-family: "NanumSquareNeo", "Malgun Gothic", "맑은 고딕", sans-serif; font-weight: 700; }
+  .page { position: relative; width: 210mm; height: 297mm; margin: 0 auto; overflow: hidden; }
+  /* 1052x1488 좌표로 그린 뒤 A4 폭(794px)에 맞춰 줄인다 */
+  .sheet { position: absolute; left: 0; top: 0; width: 1052px; height: 1488px; transform: scale(.7545); transform-origin: 0 0; }
+  .desc { position: absolute; left: 114px; top: 32px; margin: 0; font-size: 29px; line-height: 44px; white-space: nowrap; }
+  svg { position: absolute; left: 0; top: 0; }
+  .s { fill: none; stroke: #000; stroke-width: 6; }
+  .ko { fill: #D00000; font-size: 31px; text-anchor: middle; }
+</style>
+</head>
+<body>
+<div class="page">
+<div class="sheet">
+  <p class="desc">칼립소(Calypso)는 카리브해 '트리니다드 토바고' 라는 섬나라에서<br>
+  발전한 음악 스타일로, 아프리카계의 즉흥적인 노동요가 기원이며,<br>
+  1950년대 전후로 댄스 리듬과 함께 널리 알려졌습니다. 기타 연주에<br>
+  서는 이 리듬감을 살려 4/4박자 곡에 탄력과 밝은 분위기를 주는 스<br>
+  트로크 패턴을 가리킵니다</p>
+
+  <svg width="1052" height="1488" viewBox="0 0 1052 1488">
+    <defs>
+      <path id="down" class="s" d="M-13 35 V3 H13 V35"/>
+      <path id="up" class="s" d="M-12 1 L0 31 L12 1"/>
+      <path id="accent" class="s" style="stroke-width:5" d="M0 -11 L50 0 L0 11"/>
+      <ellipse id="note" rx="21.5" ry="10.5"/>
+    </defs>
+
+    <!-- 기호 설명 -->
+    <use href="#down" transform="translate(450 263) scale(.62)"/>
+    <text x="472" y="281" font-size="20">: DOWN스트로크,</text>
+    <use href="#up" transform="translate(659 263) scale(.72)"/>
+    <text x="677" y="281" font-size="20">: UP스트로크</text>
+
+    <!-- 첫 번째 주법 -->
+    <g transform="translate(0 -90)">
+    <!-- 박자표, 기준선 -->
+    <line x1="133" y1="497" x2="795" y2="497" stroke="#000" stroke-width="1.5"/>
+    <text x="159" y="480" font-size="32" text-anchor="middle">4</text>
+    <text x="159" y="538" font-size="32" text-anchor="middle">4</text>
+
+    <!-- 악센트 -->
+    <use href="#accent" x="290" y="412"/>
+    <use href="#accent" x="464" y="412"/>
+    <use href="#accent" x="641" y="412"/>
+
+    <!-- 음표: 4분 / 8분 2개 / 8분 4개 -->
+    <use href="#note" x="298" y="498"/>
+    <use href="#note" x="407" y="498"/>
+    <use href="#note" x="470" y="498"/>
+    <use href="#note" x="547" y="498"/>
+    <use href="#note" x="602" y="498"/>
+    <use href="#note" x="655" y="498"/>
+    <use href="#note" x="712" y="498"/>
+    <path class="s" d="M316.5 498 V438 M425.5 498 V439 H488.5 V498 M565.5 498 V439 H730.5 V498 M620.5 498 V439 M673.5 498 V439"/>
+
+    <!-- 8분음표 박자 번호 (첫 4분음표 = 1, 2) -->
+    <text x="298" y="530" font-size="20" text-anchor="middle">1</text>
+    <text x="352" y="530" font-size="20" text-anchor="middle">2</text>
+    <text x="407" y="530" font-size="20" text-anchor="middle">3</text>
+    <text x="470" y="530" font-size="20" text-anchor="middle">4</text>
+    <text x="547" y="530" font-size="20" text-anchor="middle">5</text>
+    <text x="602" y="530" font-size="20" text-anchor="middle">6</text>
+    <text x="655" y="530" font-size="20" text-anchor="middle">7</text>
+    <text x="712" y="530" font-size="20" text-anchor="middle">8</text>
+
+    <!-- 붙임줄 -->
+    <path class="s" style="stroke-width:4" d="M467 537 C474 565 543 565 550 537"/>
+
+    <!-- 스트로크 방향 -->
+    <use href="#down" x="300" y="570"/>
+    <use href="#down" x="404" y="570"/>
+    <use href="#up" x="476" y="570"/>
+    <use href="#up" x="603" y="570"/>
+    <use href="#down" x="659" y="570"/>
+    <use href="#up" x="718" y="570"/>
+
+    <!-- 입소리 -->
+    <text class="ko" x="300" y="652">따</text>
+    <text class="ko" x="328" y="652">~</text>
+    <text class="ko" x="404" y="652">따</text>
+    <text class="ko" x="476" y="652">업</text>
+    <text class="ko" x="502" y="652">~</text>
+    <text class="ko" x="603" y="652">업</text>
+    <text class="ko" x="659" y="652">따</text>
+    <text class="ko" x="718" y="652">업</text>
+
+    </g>
+
+    <!-- 두 번째 주법: 따~ 따 업~ 업 따~ -->
+    <g transform="translate(0 205)">
+    <!-- 박자표, 기준선 -->
+    <line x1="133" y1="497" x2="795" y2="497" stroke="#000" stroke-width="1.5"/>
+    <text x="159" y="480" font-size="32" text-anchor="middle">4</text>
+    <text x="159" y="538" font-size="32" text-anchor="middle">4</text>
+
+    <!-- 악센트 -->
+    <use href="#accent" x="290" y="412"/>
+    <use href="#accent" x="464" y="412"/>
+    <use href="#accent" x="641" y="412"/>
+
+    <!-- 음표: 4분 / 8분 2개 / 8분 2개 / 4분 -->
+    <use href="#note" x="298" y="498"/>
+    <use href="#note" x="407" y="498"/>
+    <use href="#note" x="470" y="498"/>
+    <use href="#note" x="547" y="498"/>
+    <use href="#note" x="602" y="498"/>
+    <use href="#note" x="655" y="498"/>
+    <path class="s" d="M316.5 498 V438 M425.5 498 V439 H488.5 V498 M565.5 498 V439 H620.5 V498 M673.5 498 V438"/>
+
+    <!-- 8분음표 박자 번호 (첫 4분음표 = 1, 2 / 끝 4분음표 = 7, 8) -->
+    <text x="298" y="530" font-size="20" text-anchor="middle">1</text>
+    <text x="352" y="530" font-size="20" text-anchor="middle">2</text>
+    <text x="407" y="530" font-size="20" text-anchor="middle">3</text>
+    <text x="470" y="530" font-size="20" text-anchor="middle">4</text>
+    <text x="547" y="530" font-size="20" text-anchor="middle">5</text>
+    <text x="602" y="530" font-size="20" text-anchor="middle">6</text>
+    <text x="655" y="530" font-size="20" text-anchor="middle">7</text>
+    <text x="712" y="530" font-size="20" text-anchor="middle">8</text>
+
+    <!-- 붙임줄 -->
+    <path class="s" style="stroke-width:4" d="M467 537 C474 565 543 565 550 537"/>
+
+    <!-- 스트로크 방향 -->
+    <use href="#down" x="300" y="570"/>
+    <use href="#down" x="404" y="570"/>
+    <use href="#up" x="476" y="570"/>
+    <use href="#up" x="603" y="570"/>
+    <use href="#down" x="659" y="570"/>
+
+    <!-- 입소리 -->
+    <text class="ko" x="300" y="652">따</text>
+    <text class="ko" x="328" y="652">~</text>
+    <text class="ko" x="404" y="652">따</text>
+    <text class="ko" x="476" y="652">업</text>
+    <text class="ko" x="502" y="652">~</text>
+    <text class="ko" x="603" y="652">업</text>
+    <text class="ko" x="659" y="652">따</text>
+    <text class="ko" x="687" y="652">~</text>
+    </g>
+
+    <!-- 세 번째 주법: 따 업 따 업~ 업 따~ -->
+    <g transform="translate(0 500)">
+    <!-- 박자표, 기준선 -->
+    <line x1="133" y1="497" x2="795" y2="497" stroke="#000" stroke-width="1.5"/>
+    <text x="159" y="480" font-size="32" text-anchor="middle">4</text>
+    <text x="159" y="538" font-size="32" text-anchor="middle">4</text>
+
+    <!-- 악센트 -->
+    <use href="#accent" x="290" y="412"/>
+    <use href="#accent" x="464" y="412"/>
+    <use href="#accent" x="641" y="412"/>
+
+    <!-- 음표: 8분 2개 / 8분 2개 / 8분 2개 / 4분 -->
+    <use href="#note" x="298" y="498"/>
+    <use href="#note" x="352" y="498"/>
+    <use href="#note" x="407" y="498"/>
+    <use href="#note" x="470" y="498"/>
+    <use href="#note" x="547" y="498"/>
+    <use href="#note" x="602" y="498"/>
+    <use href="#note" x="655" y="498"/>
+    <path class="s" d="M316.5 498 V439 H370.5 V498 M425.5 498 V439 H488.5 V498 M565.5 498 V439 H620.5 V498 M673.5 498 V438"/>
+
+    <!-- 8분음표 박자 번호 (끝 4분음표 = 7, 8) -->
+    <text x="298" y="530" font-size="20" text-anchor="middle">1</text>
+    <text x="352" y="530" font-size="20" text-anchor="middle">2</text>
+    <text x="407" y="530" font-size="20" text-anchor="middle">3</text>
+    <text x="470" y="530" font-size="20" text-anchor="middle">4</text>
+    <text x="547" y="530" font-size="20" text-anchor="middle">5</text>
+    <text x="602" y="530" font-size="20" text-anchor="middle">6</text>
+    <text x="655" y="530" font-size="20" text-anchor="middle">7</text>
+    <text x="712" y="530" font-size="20" text-anchor="middle">8</text>
+
+    <!-- 붙임줄 -->
+    <path class="s" style="stroke-width:4" d="M467 537 C474 565 543 565 550 537"/>
+
+    <!-- 스트로크 방향 -->
+    <use href="#down" x="300" y="570"/>
+    <use href="#up" x="354" y="570"/>
+    <use href="#down" x="404" y="570"/>
+    <use href="#up" x="476" y="570"/>
+    <use href="#up" x="603" y="570"/>
+    <use href="#down" x="659" y="570"/>
+
+    <!-- 입소리 -->
+    <text class="ko" x="300" y="652">따</text>
+    <text class="ko" x="354" y="652">업</text>
+    <text class="ko" x="404" y="652">따</text>
+    <text class="ko" x="476" y="652">업</text>
+    <text class="ko" x="502" y="652">~</text>
+    <text class="ko" x="603" y="652">업</text>
+    <text class="ko" x="659" y="652">따</text>
+    <text class="ko" x="687" y="652">~</text>
+    </g>
+
+    <!-- 네 번째 주법: 따 업 따 업~ 업 따 업 -->
+    <g transform="translate(0 795)">
+    <!-- 박자표, 기준선 -->
+    <line x1="133" y1="497" x2="795" y2="497" stroke="#000" stroke-width="1.5"/>
+    <text x="159" y="480" font-size="32" text-anchor="middle">4</text>
+    <text x="159" y="538" font-size="32" text-anchor="middle">4</text>
+
+    <!-- 악센트 -->
+    <use href="#accent" x="290" y="412"/>
+    <use href="#accent" x="464" y="412"/>
+    <use href="#accent" x="641" y="412"/>
+
+    <!-- 음표: 8분 2개 / 8분 2개 / 8분 4개 -->
+    <use href="#note" x="298" y="498"/>
+    <use href="#note" x="352" y="498"/>
+    <use href="#note" x="407" y="498"/>
+    <use href="#note" x="470" y="498"/>
+    <use href="#note" x="547" y="498"/>
+    <use href="#note" x="602" y="498"/>
+    <use href="#note" x="655" y="498"/>
+    <use href="#note" x="712" y="498"/>
+    <path class="s" d="M316.5 498 V439 H370.5 V498 M425.5 498 V439 H488.5 V498 M565.5 498 V439 H730.5 V498 M620.5 498 V439 M673.5 498 V439"/>
+
+    <!-- 8분음표 박자 번호 -->
+    <text x="298" y="530" font-size="20" text-anchor="middle">1</text>
+    <text x="352" y="530" font-size="20" text-anchor="middle">2</text>
+    <text x="407" y="530" font-size="20" text-anchor="middle">3</text>
+    <text x="470" y="530" font-size="20" text-anchor="middle">4</text>
+    <text x="547" y="530" font-size="20" text-anchor="middle">5</text>
+    <text x="602" y="530" font-size="20" text-anchor="middle">6</text>
+    <text x="655" y="530" font-size="20" text-anchor="middle">7</text>
+    <text x="712" y="530" font-size="20" text-anchor="middle">8</text>
+
+    <!-- 붙임줄 -->
+    <path class="s" style="stroke-width:4" d="M467 537 C474 565 543 565 550 537"/>
+
+    <!-- 스트로크 방향 -->
+    <use href="#down" x="300" y="570"/>
+    <use href="#up" x="354" y="570"/>
+    <use href="#down" x="404" y="570"/>
+    <use href="#up" x="476" y="570"/>
+    <use href="#up" x="603" y="570"/>
+    <use href="#down" x="659" y="570"/>
+    <use href="#up" x="718" y="570"/>
+
+    <!-- 입소리 -->
+    <text class="ko" x="300" y="652">따</text>
+    <text class="ko" x="354" y="652">업</text>
+    <text class="ko" x="404" y="652">따</text>
+    <text class="ko" x="476" y="652">업</text>
+    <text class="ko" x="502" y="652">~</text>
+    <text class="ko" x="603" y="652">업</text>
+    <text class="ko" x="659" y="652">따</text>
+    <text class="ko" x="718" y="652">업</text>
+    </g>
+  </svg>
+</div>
+</div>
+</body>
+</html>
